@@ -878,6 +878,25 @@ dialog textarea { width: 100%; margin: 12px 0; background: var(--ivory); color: 
 }
 @media (prefers-reduced-motion: reduce) { .draw, .draw * { animation: none !important; } }
 </style>
+<style id="landscape-compat">
+/* 横屏/桌面兼容 2026-12-15:仅>=900px生效,<=640px手机端不变 */
+@media (min-width:900px){
+main{width:min(100%,1040px);padding-left:48px;padding-right:48px}
+.cover-title{font-size:54px}
+.cover-intro{max-width:44em}
+.print{aspect-ratio:2.35}
+.reading .print,.result-open .print{width:min(720px,100%);margin-inline:auto;aspect-ratio:1.72}
+.cover-actions .cg-cta{width:min(420px,100%)}
+.slips{grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+.slips .cg-slip{height:100%}
+.quiz-card,.review-card{padding:24px 28px}
+.check-grid{grid-template-columns:repeat(10,1fr)}
+.scene-list{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.reading{padding:28px 36px 32px}
+.library-object{max-width:760px;margin-inline:auto}
+dialog{width:min(560px,calc(100% - 48px))}
+}
+</style>
 </head>
 <body class="cg-paper">
 <main id="app" class="cg-paper cg-paper--edge">
