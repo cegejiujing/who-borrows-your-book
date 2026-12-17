@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23efe7d7'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23b23b2c' font-family='serif'%3E测%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="为什么你总遇到同一种人 · 测个究竟">
+<meta property="og:title" content="为什么你总遇到同一种人 · 别处来信">
 <meta property="og:description" content="测的是你常走的第一步，和对方怎样回应——看看换了不同的人，为什么有些故事还是那么熟悉。">
 <meta property="og:image" content="https://cegejiujing.github.io/who-borrows-your-book/assets/illustrations/cover.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#efe8db">
 <meta name="description" content="40个熟悉的相处瞬间——测的是你常走的第一步，和对方怎样回应；看看换了不同的人，为什么有些故事还是那么熟悉。">
-<title>为什么你总遇到同一种人 · 测个究竟</title>
+<title>为什么你总遇到同一种人 · 别处来信</title>
 <style>/* cgjj-premium 1.0.0 · MIT-style internal use · procedural assets only */
 /* cgjj-premium · tokens. Each issue overrides these on its own root. */
 :root {
@@ -515,6 +515,7 @@ a.cg-cta { text-decoration: none; }
 .loan-fields dd { font-size: 14px; font-weight: 700; }
 .loan-fields dd span { font-size: 13px; font-weight: 500; }
 .folio { font-family: ui-monospace, monospace; white-space: nowrap; }
+.question-tip, .chapter-hook { text-wrap:balance; }
 .question-tip { margin: 12px 0 4px; }
 .question-stem {
   --step: 35px;
@@ -536,17 +537,12 @@ a.cg-cta { text-decoration: none; }
 }
 .cg-slip::before { background: #2b4a7a66; top: 0; bottom: 0; }
 .cg-slip__text { padding-left: 9px; }
-.quiz-card .cg-ticks {
-  height: 12px;
-  display: grid;
-  grid-template-columns: repeat(40, minmax(0, 1fr));
-  align-items: end;
-  background: none;
-  margin-top: 18px;
-}
-.cg-ticks i { height: 6px; border-left: 1px solid #87969d; }
-.cg-ticks i:nth-child(10n + 1) { height: 11px; }
-.cg-ticks i.marked { height: 11px; border-left: 2px solid var(--cg-ink); }
+.chapter { display:flex; align-items:center; gap:12px; margin-top:10px; font-size:13px; white-space:nowrap; }
+.chapter .cg-ticks { display:flex; flex:1; gap:6px; background:none; height:10px; }
+.cg-ticks span { flex:1; display:grid; grid-template-columns:repeat(10,1fr); gap:1px; }
+.cg-ticks i { background:#c4c5bd; }
+.cg-ticks i.marked { background:var(--cg-ink); }
+.chapter-hook { color:var(--imprint); margin:8px 0; font-size:13px; }
 .quiz-nav { display: grid; grid-template-columns: 1fr 1.22fr; gap: 12px; margin-top: 16px; }
 .quiz-nav .cg-cta { padding-inline: 7px; min-height: 48px; }
 .review-link { display: block; margin: 2px auto 0; }
@@ -612,29 +608,26 @@ dialog textarea { width: 100%; margin: 12px 0; background: var(--ivory); color: 
 @keyframes turn-card { from { opacity: .63; transform: translateY(6px); } }
 
 #screen[data-screen="result"] { padding-top: 21px; }
-.result-open { --insert: 9px; --stamp-side: 16px; }
-.checkout {
-  --cg-paper: var(--ivory);
-  margin-inline: var(--insert);
-  padding: 14px 14px 29px;
-}
-.checkout::after {
-  content: "";
-  position: absolute;
-  inset: 5px 5px 24px;
-  border: 1px solid #8c897641;
-  pointer-events: none;
-}
-.checkout h1 {
-  margin: 12px 0 7px;
-  font-size: clamp(30px, 9.4vw, 41px);
-  line-height: 1.18;
-  letter-spacing: -.055em;
-  text-wrap: balance;
-}
-.checkout h1 .result-line { display: block; }
-.checkout h1 .type-name { display: block; font-size: 19px; letter-spacing: .03em; margin-top: 7px; }
-.checkout .intro { line-height: 1.57; }
+main:has([data-screen="result"]) { max-width:710px; }
+main[inert] #screen[data-screen="result"] { visibility:hidden; }
+.checkout { --cg-paper:var(--ivory); padding:18px; text-align:center; container-type:inline-size; }
+.checkout::after { content:""; position:absolute; inset:6px; border:1px solid #92785766; pointer-events:none; }
+.checkout .print { margin:14px auto 0; max-height:38svh; max-width:65svh; }
+.checkout .print img { object-fit:contain; }
+.checkout h1 { margin:21px 0 15px; font-size:min(11.5cqw,44px); line-height:1.25; white-space:nowrap; }
+.checkout h1.long { font-size:min(9.65cqw,42px); }
+.tickets { display:flex; justify-content:center; gap:2.4%; color:#85422e; }
+.tickets span { background:#efe2ca; border:1px dashed #a16c49; padding:4px 2.6%; font:700 min(4.55cqw,18px)/1.4 var(--cg-serif); letter-spacing:.05em; }
+.tickets span:nth-child(2) { transform:rotate(-2deg); }
+.checkout blockquote { margin:22px auto; font:700 clamp(16px,5.8cqw,22px)/1.65 var(--cg-serif); text-wrap:balance; max-width:17em; }
+.rating { display:flex; align-items:center; justify-content:space-between; text-align:left; border-top:3px double var(--cg-ink); padding-top:13px; }
+.rating strong { display:flex; align-items:center; gap:8px; font-size:14px; }
+.rating svg { width:6.2em; height:1.2em; color:#974631; }
+.rating small { display:block; color:#695847; font-size:12px; margin-top:3px; }
+.signature { color:#974631; border:3px double; padding:2px 5px; font:900 15px/1.4 var(--cg-serif); transform:rotate(-4deg); }
+.reading summary { cursor:pointer; font:700 18px/2 var(--cg-serif); }
+.reading details[open] summary { border-bottom:1px solid var(--cg-rule); }
+.reading h2 { margin:14px 0 6px; font-size:24px; }
 .map { list-style: none; padding: 0; margin-block: 13px; border-top: 1px solid var(--cg-rule); }
 .map-row {
   display: grid;
@@ -666,35 +659,12 @@ dialog textarea { width: 100%; margin: 12px 0; background: var(--ivory); color: 
   white-space: nowrap;
 }
 .map-row .scene-name { grid-column: 4; justify-self: center; }
-.pocket-strip {
-  --cg-paper: var(--kraft);
-  padding: 17px 12px 9px;
-  margin-top: 5px;
-  border-top: 3px solid var(--fold);
-  color: var(--pocket-ink);
-  font-size: 13px;
-  letter-spacing: .10em;
-}
-.result-quote {
-  margin: 16px 6px 0 var(--insert);
-  padding: 1px 0 1px 11px;
-  border-left: 1px solid var(--imprint);
-  font: 700 16px/1.65 var(--cg-serif);
-}
-.read-guide {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  margin-left: calc(var(--insert) + 12px);
-  font-size: 13px;
-}
 .reading {
   --cg-paper: var(--ivory);
   margin-top: 17px;
   padding: 19px 17px 24px;
 }
-.reading > h2 { font-size: 31px; margin-top: 14px; scroll-margin-top: 12px; }
+
 .report-chapter { margin-top: 24px; }
 .report-chapter h3, .share-section h3 {
   font-size: 21px;
@@ -776,7 +746,6 @@ dialog textarea { width: 100%; margin: 12px 0; background: var(--ivory); color: 
 }
 .stamp-crop.top { bottom: 0; height: var(--stamp-top); }
 .stamp-crop.bottom { top: -3px; height: var(--stamp-bottom); }
-.pocket-strip .stamp-crop { right: calc(var(--stamp-side) + var(--insert)); }
 .stamp-crop .stamp {
   position: absolute;
   left: 0;
@@ -812,7 +781,6 @@ dialog textarea { width: 100%; margin: 12px 0; background: var(--ivory); color: 
   --cg-paper: #eae0cc;
   position: absolute;
   inset: 0;
-  animation: draw-shade 920ms 1210ms var(--cg-ease-in-out) both;
 }
 .draw-stage {
   position: absolute;
@@ -868,7 +836,7 @@ dialog textarea { width: 100%; margin: 12px 0; background: var(--ivory); color: 
   font-size: 13px;
   cursor: pointer;
 }
-@keyframes draw-shade { to { opacity: 0; } }
+
 @keyframes draw-stage-out { to { opacity: 0; } }
 @keyframes extract-card { to { transform: translateY(-132px); } }
 @keyframes lower-pocket { to { transform: translateY(23px); } }
@@ -900,7 +868,7 @@ dialog{width:min(560px,calc(100% - 48px))}
 </head>
 <body class="cg-paper">
 <main id="app" class="cg-paper cg-paper--edge">
-  <header class="mast"><strong>测个究竟</strong><span>关系模式</span></header>
+  <header class="mast"><strong>别处来信</strong><span>关系模式</span></header>
   <section id="screen"></section>
   <noscript>启用 JavaScript 后即可填写这张关系循环卡。</noscript>
 </main>
@@ -1144,7 +1112,7 @@ dialog{width:min(560px,calc(100% - 48px))}
 <script>
 (() => {
 "use strict";
-const embeddedData={"testMeta":{"title":"为什么你总遇到同一种人","subtitle":"40个熟悉的相处瞬间——测的是你常走的第一步，和对方怎样回应；看看换了不同的人，为什么有些故事还是那么熟悉。","questionCount":40,"timeFrame":"想着那些反复出现在你生活里的人，按你平时的样子选"},"dimensions":[{"id":"D1","name":"循环入口","left":{"label":"轻松热场","desc":"进入新场合先开口，用玩笑和接梗把气氛带起来。"},"right":{"label":"认真深聊","desc":"偏好一对一或小范围，先听对方讲完，再聊各自在意的事。"},"poleCopy":{"left":"你更常从一件小事把话打开：先开口、接个梗、让场子松下来。热闹的场合你容易上手，也愿意让拘谨的人先放松下来；群里的气氛冷了，你常是那个先把话接上的人。","mid":"热闹时你能接住，安静时也能聊几句；哪种入口更舒服，取决于当时在场的人、话题和你当天的状态。","right":"你更愿意把一次聊天慢慢展开：找谈得来的人，听对方讲完，再说到各自在意的事。比起把场子炒热，你更在意聊得深不深；人多的地方你也能待，但更想找一个人把话说完。"}},{"id":"D2","name":"你常扮演的支持角色","left":{"label":"共情回应","desc":"先接住对方的情绪，陪他缓一缓，再谈事情。"},"right":{"label":"清晰建议","desc":"把事情拆成几步，说清利弊，给出下一步做法。"},"poleCopy":{"left":"同事讲项目有变、朋友拿不定主意时，你多半先请对方把经历讲完，或说一说这段经历里最难受的地方。留一轮完整的时间听，之后再决定要不要一起找做法。","mid":"你既能先听对方把话说完，也能给出一两步做法；先共情还是先给办法，看事情大小和对方当时的状态。","right":"碰到一件事卡住，你较常顺着手头已有的办法，把能试的步骤找出来。说一说眼下先做哪一步、几个选项各有什么影响，对方就有一份可以拿来比较的具体意见。"}},{"id":"D3","name":"你在关系里的位置","left":{"label":"主动连接","desc":"主动认识新的人，发起约局、拉群、串场，把人连起来。"},"right":{"label":"稳定参与","desc":"把手上的部分稳稳做完，提前备好流程，需要时在场。"},"poleCopy":{"left":"你常是那个先把人连起来的人：主动认识还没说过话的人，发起一次见面，把不同的人拉到同一场里，有事也会主动去问进度；事情冷下来时，你会先去点一把火。","mid":"有些事你会先把相关的人叫到一起，也有些事你会按约定把手上那一块做完。分工有没有定、同伴是否见过面，都会影响你从哪一步加入。","right":"你更常把接下的事稳稳做完：提前备好流程和资料，交代的部分不用别人催，平时不多话，需要时一定在场；大家忙不过来时，你多半是那个能把缺口补上的人。"}},{"id":"D4","name":"说话的惯用姿势","left":{"label":"鲜明观点","desc":"直接表态、说清好恶，一句话讲清立场。"},"right":{"label":"细腻观察","desc":"记住谁说过什么，留意谁被冷落，先听完再补一个角度。"},"poleCopy":{"left":"讨论一部片子、一趟行程或一份草稿时，你常愿意先说自己的判断。你可以直接点出更喜欢的做法，也可以给一句理由，让对方知道你最在意的是哪一处。","mid":"有话你能直接说，也会先看一圈再开口；是鲜明表态还是细腻观察，看讨论的场合、对象和你当时有多在意。","right":"你留意得到别人容易忽略的东西：谁说过什么、谁一直没开口、哪件小事被随口提过。你更常先听完，再补一个别人没提到的角度；说得不多，但常常说到点子上。"}},{"id":"D5","name":"靠近的距离","left":{"label":"开放亲近","desc":"很快分享日常，让对方随时能找到自己。"},"right":{"label":"清楚留白","desc":"说清时间和精力，保持一点节奏，不替对方做决定。"},"poleCopy":{"left":"你愿意把日常顺手说出来，也能给正在进行的聊天多留一点时间。朋友问起一件私事时，你可能顺着话题讲下去；自己的安排可挪动时，也可能为了好好聊一次稍作调整。","mid":"有时你愿意多聊几句、多帮一把，有时也会把时间和精力说清楚；亲近和留白之间，你按事情和状态调整。","right":"你常用具体的话交代相处的范围，比如先说今晚能聊到几点，或说明同事的稿子你可以帮看一遍。答应的部分有个清楚的边界，也给彼此留出一段可自行安排的时间。"}},{"id":"D6","name":"一起过日子的方式","left":{"label":"共同探索","desc":"看到新活动先报名，换着玩法，边做边调。"},"right":{"label":"持续经营","desc":"报固定的班、按已有流程做扎实，和同一批人慢慢熟。"},"poleCopy":{"left":"你更容易被没试过的东西打动：看到新活动先报名或先约人，遇到新机会愿意边做边调，也喜欢和不同的人换着搭伴。空出来的时间，你多半会留给没去过的地方和没玩过的玩法。","mid":"你会跟朋友试新活动，也能把顺手的环节多练几次。看看活动本身有没有值得钻研的地方、这一次约的是谁，再决定下回沿用还是换一种。","right":"你更享受把一件事慢慢做熟：报固定的班，按已有的流程把每一步做扎实，和同一批人越待越有默契。比起换新玩法，你更愿意把一门东西练到顺手为止。"}}],"questions":[{"id":"Q01","scene":"陌生的聚会","sceneId":"partner","primary":"D1","stem":"一个和你关系很近的人，带你去参加一场大多数人都不认识的聚会。刚坐下来时，你通常会怎么开场？","options":[{"id":"A","text":"找个聊得来的人，听听对方近来在意的事。","clue":"找一人聊近来在意的事","scoreMap":{"D1":2},"insufficient":false},{"id":"B","text":"先跟身边几个人说笑，把话带起来。","clue":"开口把气氛带起来","scoreMap":{"D1":-2},"insufficient":false,"aux":{"D3":-1}},{"id":"C","text":"接一句桌上正在聊的，先跟着聊几句。","clue":"顺着桌上的话题接话","scoreMap":{"D1":-1},"insufficient":false},{"id":"D","text":"顺着一个人的话多问一句，看看能聊到哪。","clue":"沿一个人的话多问一句","scoreMap":{"D1":1},"insufficient":false}]},{"id":"Q02","scene":"项目有变","sceneId":"work","primary":"D2","stem":"同事说手上的项目突然改了方向，你通常先回什么？","options":[{"id":"A","text":"跟对方梳理有哪两条路，各有什么影响。","clue":"梳理两条路的影响","scoreMap":{"D2":1},"insufficient":false},{"id":"B","text":"请对方先把改动讲完，再问哪里最费劲。","clue":"先听改动哪里最费劲","scoreMap":{"D2":-1},"insufficient":false},{"id":"C","text":"把手头的事排一遍，指出眼下可先做哪件。","clue":"排出眼下可先做的事","scoreMap":{"D2":2},"insufficient":false},{"id":"D","text":"问对方现在最泄气的是哪一段，先听一会儿。","clue":"先听最让人泄气的一段","scoreMap":{"D2":-2},"insufficient":false}]},{"id":"Q03","scene":"朋友出游","sceneId":"friend","primary":"D3","stem":"几个朋友约着周末出门，你总会接下哪一摊？","options":[{"id":"A","text":"问大家哪天能来，把时间和集合点定下来。","clue":"问齐时间定集合点","scoreMap":{"D3":-2},"insufficient":false},{"id":"B","text":"等大家有了安排，认领一路要带的东西。","clue":"认领要带的东西","scoreMap":{"D3":1},"insufficient":false},{"id":"C","text":"认领交通，提前把往返班次和备选路线查齐。","clue":"提前查齐往返路线","scoreMap":{"D3":2},"insufficient":false,"aux":{"D6":1}},{"id":"D","text":"招呼还没表态的朋友，问要不要一起去。","clue":"邀请还没表态的朋友","scoreMap":{"D3":-1},"insufficient":false}]},{"id":"Q04","scene":"帮同事看稿","sceneId":"work","primary":"D4","stem":"同事请你看一份草稿，回信的开头更像什么？","options":[{"id":"A","text":"标出一处读起来顺的地方，说说是哪个细节。","clue":"说出读顺的一个细节","scoreMap":{"D4":1},"insufficient":false},{"id":"B","text":"写下我对整份稿子的判断，再说一句理由。","clue":"先写对全稿的判断","scoreMap":{"D4":-2},"insufficient":false},{"id":"C","text":"把前后两处容易读岔的句子并排摘出来。","clue":"摘出前后读岔的句子","scoreMap":{"D4":2},"insufficient":false},{"id":"D","text":"先说我觉得哪一段该挪到开头。","clue":"直接指出该挪的一段","scoreMap":{"D4":-1},"insufficient":false}]},{"id":"Q05","scene":"帮对象拿主意","sceneId":"partner","primary":"D5","stem":"对象拿不定一件小事，发消息来问你，你通常会？","options":[{"id":"A","text":"先问在纠结什么，再看这回能帮到哪一步。","clue":"先问犹豫点再定帮到哪","scoreMap":{"D5":0},"insufficient":false},{"id":"B","text":"回一段消息把几个选项都聊一遍，留着继续说。","clue":"聊遍选项并留着继续说","scoreMap":{"D5":-2},"insufficient":false},{"id":"C","text":"这种情形我拿不准（不计分）。","clue":"这类情形暂时拿不准","scoreMap":{},"insufficient":true},{"id":"D","text":"说我现在能聊十分钟，最后请对方自己定。","clue":"说清能聊十分钟","scoreMap":{"D5":2},"insufficient":false,"aux":{"D4":-1}}]},{"id":"Q06","scene":"新活动","sceneId":"friend","primary":"D6","stem":"朋友约你去看一个感兴趣的新活动，你倾向怎么参加？","options":[{"id":"A","text":"选一个能连续参加的场次，给自己留好时间。","clue":"为连续参加留好时间","scoreMap":{"D6":2},"insufficient":false},{"id":"B","text":"把现场没玩过的项目轮着试上一遍。","clue":"轮着试没玩过的项目","scoreMap":{"D6":-2},"insufficient":false},{"id":"C","text":"挑一个最顺手的环节，约下次还来练它。","clue":"下次接着练同个环节","scoreMap":{"D6":1},"insufficient":false},{"id":"D","text":"留出半场给没见过的玩法，看到再选。","clue":"留半场给新鲜玩法","scoreMap":{"D6":-1},"insufficient":false}]},{"id":"Q07","scene":"第一次约会","sceneId":"partner","primary":"D1","stem":"第一次约会时，如果出现一段空当，你多半怎么开话题？","options":[{"id":"A","text":"说说刚路过的那家店，跟着眼前的话接下去。","clue":"从路过的店打开话题","scoreMap":{"D1":-1},"insufficient":false},{"id":"B","text":"问对方最近有哪件事改变了原来的想法。","clue":"问哪件事让人改了想法","scoreMap":{"D1":2},"insufficient":false,"aux":{"D4":1}},{"id":"C","text":"拿刚遇到的小插曲开个玩笑，再随口聊两句。","clue":"拿小插曲开个玩笑","scoreMap":{"D1":-2},"insufficient":false},{"id":"D","text":"问这一周过得怎么样，挑一件事继续聊。","clue":"从近况挑一件继续聊","scoreMap":{"D1":1},"insufficient":false}]},{"id":"Q08","scene":"轮到你倾诉","sceneId":"friend","primary":"D2","stem":"有人找你聊了很久自己的烦心事。下次你也提起一件不太顺心的事，对方通常会怎么接？","options":[{"id":"A","text":"停下来听我说，也会追问后来的情况。","clue":"对方也会停下来听我说","scoreMap":{"D2":0},"insufficient":false,"feedback":{"loop":"K1","direction":"mutual"}},{"id":"B","text":"听我讲完，接着分享自己的类似经历。","clue":"听完再分享自己的经历","scoreMap":{"D2":0},"insufficient":false,"feedback":{"loop":"K1","direction":"mixed"}},{"id":"C","text":"简单安慰几句，又聊回自己的事情。","clue":"安慰几句又聊回自己","scoreMap":{"D2":0},"insufficient":false,"feedback":{"loop":"K1","direction":"oneway"}},{"id":"D","text":"这样的情况不多，我暂时拿不准。","clue":"这类情况暂时拿不准","scoreMap":{"D2":0},"insufficient":false,"feedback":{"loop":"K1","direction":"unknown"}}]},{"id":"Q09","scene":"又一次邀约","sceneId":"friend","primary":"D3","stem":"朋友又邀你参加同一个小组，你更常做什么？","options":[{"id":"A","text":"问问要不要多约一次，把想来的人凑到一起。","clue":"把想来的人凑到一起","scoreMap":{"D3":-1},"insufficient":false},{"id":"B","text":"按大家约好的时间来，有空就搭一把手。","clue":"按约定到场搭把手","scoreMap":{"D3":1},"insufficient":false},{"id":"C","text":"主动串起还没搭过话的人，约着一起参加。","clue":"串起没搭过话的人","scoreMap":{"D3":-2},"insufficient":false},{"id":"D","text":"认领一项每次都有人要做的事，照常带上。","clue":"认领每次都要做的事","scoreMap":{"D3":2},"insufficient":false}]},{"id":"Q10","scene":"两人的不同想法","sceneId":"partner","primary":"D4","stem":"你和对象对周末安排有不同想法，你多半先说什么？","options":[{"id":"A","text":"把我更想去哪儿和原因直接说出来。","clue":"直接说更想去哪和原因","scoreMap":{"D4":-2},"insufficient":false},{"id":"B","text":"问对方刚才提的地方，最看重的是哪一处。","clue":"追问对方在意的一处","scoreMap":{"D4":1},"insufficient":false},{"id":"C","text":"指出我们在意的时段不同，再请对方补充。","clue":"指出彼此在意的时段","scoreMap":{"D4":2},"insufficient":false,"aux":{"D5":1}},{"id":"D","text":"先用一句话说我倾向哪个安排。","clue":"先说我倾向哪个安排","scoreMap":{"D4":-1},"insufficient":false}]},{"id":"Q11","scene":"交换近况","sceneId":"friend","primary":"D5","stem":"老朋友聚在一起交换近况，你会把自己的事说到哪？","options":[{"id":"A","text":"顺着话题说一件近况，有人接话就再讲些。","clue":"说一件近况再随话延伸","scoreMap":{"D5":-1},"insufficient":false},{"id":"B","text":"先讲近来很在意的事，也让朋友随时问。","clue":"先讲近来在意的事","scoreMap":{"D5":-2},"insufficient":false},{"id":"C","text":"讲安排到哪儿了，暂时想留给自己的细节先略过。","clue":"略过想留给自己的细节","scoreMap":{"D5":2},"insufficient":false},{"id":"D","text":"挑一件适合当下说的，另外约熟人再聊细节。","clue":"细节另外约熟人再聊","scoreMap":{"D5":1},"insufficient":false}]},{"id":"Q12","scene":"两人的空闲","sceneId":"partner","primary":"D6","stem":"和对象都有一点固定空闲时，你们总会怎么安排两人的活动？","options":[{"id":"A","text":"把一次玩得顺的活动留到下周接着做。","clue":"下周接着做同项活动","scoreMap":{"D6":1},"insufficient":false},{"id":"B","text":"从两人都没去过的地方挑一个去看看。","clue":"挑没一起去过的地方","scoreMap":{"D6":-1},"insufficient":false},{"id":"C","text":"做一张新活动清单，每次见面换一种。","clue":"每次见面换一种活动","scoreMap":{"D6":-2},"insufficient":false},{"id":"D","text":"固定做一件两人想练熟的事，分几次慢慢来。","clue":"固定一件事分次练熟","scoreMap":{"D6":2},"insufficient":false,"aux":{"D3":1}}]},{"id":"Q13","scene":"朋友求助","sceneId":"friend","primary":"D1","stem":"朋友请你帮忙做一件不熟的事，你开场通常会说什么？","options":[{"id":"A","text":"提个我也曾手忙脚乱的小插曲，让开头松一点。","clue":"讲一个手忙脚乱的插曲","scoreMap":{"D1":-1},"insufficient":false},{"id":"B","text":"请对方从头讲起，听听这件事为什么让人在意。","clue":"请朋友从头说为什么在意","scoreMap":{"D1":2},"insufficient":false,"aux":{"D2":-1}},{"id":"C","text":"请对方说一处最不好开口的地方，从那里聊。","clue":"从最难开口的一处聊","scoreMap":{"D1":1},"insufficient":false},{"id":"D","text":"先随口聊聊今天的小事，再回到这件事上。","clue":"从当天小事聊回求助","scoreMap":{"D1":-2},"insufficient":false}]},{"id":"Q14","scene":"低落的时候","sceneId":"partner","primary":"D2","stem":"对象说今天心情有点低落，你通常先怎么回应？","options":[{"id":"A","text":"提一件今晚可以先做的小事，看能不能缓一点。","clue":"提今晚可先做的小事","scoreMap":{"D2":1},"insufficient":false},{"id":"B","text":"先问愿不愿意聊，愿意就听一会儿。","clue":"先问愿不愿意聊","scoreMap":{"D2":-1},"insufficient":false,"aux":{"D5":1}},{"id":"C","text":"一起捋捋哪里卡住了，挑一件能动的事试试。","clue":"梳理卡点后挑一件试","scoreMap":{"D2":2},"insufficient":false},{"id":"D","text":"先陪着坐一会儿，等想说的时候再听。","clue":"先陪坐等想开口","scoreMap":{"D2":-2},"insufficient":false}]},{"id":"Q15","scene":"项目过半","sceneId":"work","primary":"D3","stem":"项目推进到一半，你多半会先做什么？","options":[{"id":"A","text":"整理手上的资料，发一份方便大家继续用的版本。","clue":"整理资料供同事接着用","scoreMap":{"D3":1},"insufficient":false},{"id":"B","text":"对照约好的时间，把自己认领的部分交齐。","clue":"按约交齐认领的部分","scoreMap":{"D3":2},"insufficient":false,"aux":{"D6":1}},{"id":"C","text":"约相关同事碰个头，让两个环节直接对上。","clue":"约相关同事对齐环节","scoreMap":{"D3":-1},"insufficient":false},{"id":"D","text":"逐一联络进度卡住的人，牵几个环节一起处理。","clue":"连起几个卡住的环节","scoreMap":{"D3":-2},"insufficient":false}]},{"id":"Q16","scene":"朋友聊电影","sceneId":"friend","primary":"D4","stem":"和朋友聊一部刚看完的片子，你更常先说哪一句？","options":[{"id":"A","text":"直接说我喜欢还是不喜欢，再补一句理由。","clue":"直接说喜不喜欢这部片","scoreMap":{"D4":-2},"insufficient":false},{"id":"B","text":"先讲我会不会推荐，等有人接话再展开。","clue":"先讲会不会推荐","scoreMap":{"D4":-1},"insufficient":false},{"id":"C","text":"说出一个容易漏掉的细节，问朋友有没有留意。","clue":"提起容易漏掉的细节","scoreMap":{"D4":1},"insufficient":false},{"id":"D","text":"顺着朋友提过的两个片段，说说它们怎么呼应。","clue":"把两个片段放在一起看","scoreMap":{"D4":2},"insufficient":false}]},{"id":"Q17","scene":"请你多帮一手","sceneId":"work","primary":"D5","stem":"同事这周几次问你能不能多帮一手，你通常怎么回？","options":[{"id":"A","text":"回说有卡住的地方发过来，我空下来就看。","clue":"消息发来有空就看","scoreMap":{"D5":-1},"insufficient":false},{"id":"B","text":"说清我这周能给哪段时间，哪部分请对方接着做。","clue":"说清可帮时段和范围","scoreMap":{"D5":2},"insufficient":false},{"id":"C","text":"说我可以看一遍，之后请对方按自己的安排推进。","clue":"只看一遍请同事接着做","scoreMap":{"D5":1},"insufficient":false,"aux":{"D4":-1}},{"id":"D","text":"先约个时间把几处卡点过一下，有后续再一起看。","clue":"约好一起看卡点及后续","scoreMap":{"D5":-2},"insufficient":false}]},{"id":"Q18","scene":"下一次活动","sceneId":"friend","primary":"D6","stem":"你和朋友试过一次挺有趣的新活动。过了一阵，你没有再提下一次，后来通常会怎样？","options":[{"id":"A","text":"有人主动发来新活动，问我要不要一起。","clue":"有人主动发来新活动","scoreMap":{"D6":0},"insufficient":false,"feedback":{"loop":"K2","direction":"mutual"}},{"id":"B","text":"有人提起上次很好玩，大家一起商量下一次。","clue":"大家一起商量下一次","scoreMap":{"D6":0},"insufficient":false,"feedback":{"loop":"K2","direction":"mixed"}},{"id":"C","text":"大家都说还想去，最后又等我安排。","clue":"最后又等我来安排","scoreMap":{"D6":0},"insufficient":false,"feedback":{"loop":"K2","direction":"oneway"}},{"id":"D","text":"没有类似经历，暂时说不准。","clue":"这类情况暂时拿不准","scoreMap":{"D6":0},"insufficient":false,"feedback":{"loop":"K2","direction":"unknown"}}]},{"id":"Q19","scene":"一起去聚会","sceneId":"partner","primary":"D1","stem":"和对象一起去聚会，哪一段你通常最愿意接着聊？","options":[{"id":"A","text":"散场后一起走，聊聊这一周里最在意的事。","clue":"散场后说这周在意的事","scoreMap":{"D1":2},"insufficient":false},{"id":"B","text":"饭桌上碰到都关心的话题，两人多交换几句想法。","clue":"聊两人都在意的话题","scoreMap":{"D1":1},"insufficient":false},{"id":"C","text":"等菜的时候说说刚发生的小事，来回接两句。","clue":"说两句刚发生的小事","scoreMap":{"D1":-1},"insufficient":false},{"id":"D","text":"大家互相说笑，桌上你一句我一句的时候。","clue":"大家围桌互相说笑","scoreMap":{"D1":-2},"insufficient":false}]},{"id":"Q20","scene":"朋友的决定","sceneId":"friend","primary":"D2","stem":"朋友说正犹豫要不要改计划，你通常先怎么回应？","options":[{"id":"A","text":"说一种我想到的做法，再请对方比一比。","clue":"说一种可比较的做法","scoreMap":{"D2":1},"insufficient":false},{"id":"B","text":"这种情形我拿不准（不计分）。","clue":"这类情形暂时拿不准","scoreMap":{},"insufficient":true},{"id":"C","text":"先问原来的计划哪里舍不得，听对方说完。","clue":"先听原计划哪里舍不得","scoreMap":{"D2":-2},"insufficient":false,"aux":{"D1":1}},{"id":"D","text":"把两条路的利弊摊开，给出我会先试的方案。","clue":"把利弊摊开给一个方案","scoreMap":{"D2":2},"insufficient":false}]},{"id":"Q21","scene":"公司活动","sceneId":"work","primary":"D3","stem":"公司要办活动，你总会认领哪一块？","options":[{"id":"A","text":"联系各组的人，把能到的时间对齐。","clue":"联系各组对齐时间","scoreMap":{"D3":-2},"insufficient":false},{"id":"B","text":"提前排好自己负责的流程，并查齐用得到的物料。","clue":"备齐负责环节的物料","scoreMap":{"D3":2},"insufficient":false},{"id":"C","text":"带着新来的同事走一圈，把几组人介绍给彼此。","clue":"介绍几组人互相认识","scoreMap":{"D3":-1},"insufficient":false},{"id":"D","text":"认领一个固定环节，到当天按约把它做完。","clue":"按约把固定环节做完","scoreMap":{"D3":1},"insufficient":false,"aux":{"D6":1}}]},{"id":"Q22","scene":"和朋友吃饭","sceneId":"friend","primary":"D4","stem":"朋友带你认识一桌人，聊到一件大家看法不同的小事，你多半怎么接？","options":[{"id":"A","text":"补一句刚才一带而过的细节，请说话的人讲完。","clue":"追问一带而过的细节","scoreMap":{"D4":1},"insufficient":false,"aux":{"D2":-1}},{"id":"B","text":"说出桌上两边各在意什么，再请大家补充。","clue":"说出两边在意的地方","scoreMap":{"D4":2},"insufficient":false},{"id":"C","text":"直接说我支持哪种看法，并给一句理由。","clue":"直接说支持哪边和原因","scoreMap":{"D4":-2},"insufficient":false},{"id":"D","text":"简短地说我更倾向哪边，再把话递回去。","clue":"简短说我更倾向哪边","scoreMap":{"D4":-1},"insufficient":false}]},{"id":"Q23","scene":"消息节奏","sceneId":"partner","primary":"D5","stem":"和对象聊到一半、各自还有别的事，你们总会怎么安排？","options":[{"id":"A","text":"说我先去忙，约一个两人都能继续聊的时段。","clue":"约好两人能继续聊的时段","scoreMap":{"D5":2},"insufficient":false},{"id":"B","text":"这边有空就接着回，把想到的日常随手发过去。","clue":"有空随手继续回消息","scoreMap":{"D5":-2},"insufficient":false},{"id":"C","text":"说我得先停一会儿，晚点有空再接着说。","clue":"先停一会儿晚点再说","scoreMap":{"D5":1},"insufficient":false},{"id":"D","text":"挑几件想说的发过去，让对方有空就接上。","clue":"发几件小事等对方接上","scoreMap":{"D5":-1},"insufficient":false,"aux":{"D1":-1}}]},{"id":"Q24","scene":"朋友的活动群","sceneId":"friend","primary":"D6","stem":"朋友拉你进一个长期的活动群，你总会怎么报名？","options":[{"id":"A","text":"挑一项喜欢的活动，之后固定去那几场。","clue":"固定参加喜欢的活动","scoreMap":{"D6":2},"insufficient":false},{"id":"B","text":"连着报两场相近的活动，看看能不能继续练。","clue":"连报两场相近活动","scoreMap":{"D6":1},"insufficient":false},{"id":"C","text":"通常跟朋友去一场，过后想试别的再报名。","clue":"跟朋友先试一场","scoreMap":{"D6":-1},"insufficient":false},{"id":"D","text":"常选大家推出的新活动，尽量换着参加。","clue":"尽量换着报新活动","scoreMap":{"D6":-2},"insufficient":false}]},{"id":"Q25","scene":"午休遇见同事","sceneId":"work","primary":"D1","stem":"午休时遇到一个平时少说话的同事，你通常怎样开口？","options":[{"id":"A","text":"提一句午饭或天气，跟着眼前的事聊两句。","clue":"提一句午饭就近开聊","scoreMap":{"D1":-1},"insufficient":false},{"id":"B","text":"说说刚遇到的好笑小事，让气氛松一点。","clue":"说件好笑小事热场","scoreMap":{"D1":-2},"insufficient":false},{"id":"C","text":"问最近有没有做了之后改了看法的事。","clue":"问最近哪件事改了看法","scoreMap":{"D1":1},"insufficient":false},{"id":"D","text":"从对方以前提过的一件事问起，听听后来怎样。","clue":"问起上次那件事的后来","scoreMap":{"D1":2},"insufficient":false}]},{"id":"Q26","scene":"对象来商量","sceneId":"partner","primary":"D2","stem":"对象说一件事没按预期走，你更常先说什么？","options":[{"id":"A","text":"问这件事哪一段最难受，等说完整再往下聊。","clue":"先听最难受的是哪段","scoreMap":{"D2":-2},"insufficient":false,"aux":{"D1":1}},{"id":"B","text":"说说我想到的一个办法，看看对方要不要试。","clue":"提一个可试的办法","scoreMap":{"D2":1},"insufficient":false},{"id":"C","text":"先回应今天听起来挺累，再问还想不想说几句。","clue":"回应听起来挺累","scoreMap":{"D2":-1},"insufficient":false},{"id":"D","text":"把能补救的几步顺一遍，找件现在就能做的。","clue":"顺出现在能补救的事","scoreMap":{"D2":2},"insufficient":false}]},{"id":"Q27","scene":"你抽不开身时","sceneId":"work","primary":"D3","stem":"连续几次合作，你都把自己那份按时做完了。后来有一次你确实抽不开身，大家通常会？","options":[{"id":"A","text":"问清我还能做哪部分，再一起调整。","clue":"问清我还能做哪部分","scoreMap":{"D3":0},"insufficient":false,"feedback":{"loop":"K3","direction":"mixed"}},{"id":"B","text":"主动重新分配任务，让事情接着往前走。","clue":"主动重新分配任务","scoreMap":{"D3":0},"insufficient":false,"feedback":{"loop":"K3","direction":"mutual"}},{"id":"C","text":"事情先放着，等我回来继续处理。","clue":"事情先放着等我回来","scoreMap":{"D3":0},"insufficient":false,"feedback":{"loop":"K3","direction":"oneway"}},{"id":"D","text":"没遇到过，暂时拿不准。","clue":"这类情况暂时拿不准","scoreMap":{"D3":0},"insufficient":false,"feedback":{"loop":"K3","direction":"unknown"}}]},{"id":"Q28","scene":"朋友争论","sceneId":"friend","primary":"D4","stem":"朋友聚在一起聊一个各有看法的话题，你多半先怎么说？","options":[{"id":"A","text":"把我最赞成的看法讲出来，顺便说一句缘由。","clue":"先讲赞成的看法和缘由","scoreMap":{"D4":-2},"insufficient":false},{"id":"B","text":"指出有一处细节两边说法不同，请大家再说说。","clue":"指出两边说法不同的细节","scoreMap":{"D4":2},"insufficient":false,"aux":{"D1":1}},{"id":"C","text":"听完几个人的话，再补一个还没谈到的角度。","clue":"补上还没谈到的角度","scoreMap":{"D4":1},"insufficient":false},{"id":"D","text":"说一句我偏向哪里，给后面的人留话头。","clue":"简短说我偏向哪里","scoreMap":{"D4":-1},"insufficient":false}]},{"id":"Q29","scene":"晚间消息","sceneId":"partner","primary":"D5","stem":"对象晚上发消息想多聊会儿，可你手头也有安排，你通常怎么回？","options":[{"id":"A","text":"先聊一会儿，结束前说我接下来要去忙。","clue":"聊一会再说明有安排","scoreMap":{"D5":1},"insufficient":false},{"id":"B","text":"把能聊到几点说在前面，剩下的约到明天。","clue":"提前说能聊到几点","scoreMap":{"D5":2},"insufficient":false},{"id":"C","text":"说先慢慢发来，我手头空了就继续回。","clue":"手头有空就继续回","scoreMap":{"D5":-2},"insufficient":false},{"id":"D","text":"把原来的安排稍微挪一下，留一段时间完整聊。","clue":"挪一点时间完整聊","scoreMap":{"D5":-1},"insufficient":false}]},{"id":"Q30","scene":"老面孔再约","sceneId":"friend","primary":"D6","stem":"朋友想再约你和上回那几个人见面，你总会提议什么？","options":[{"id":"A","text":"选一个大家没试过的活动，下次一起去。","clue":"约个大家没试过的活动","scoreMap":{"D6":-2},"insufficient":false},{"id":"B","text":"接着做上次没做完的活动，再加一点变化。","clue":"接着做上次活动加点变化","scoreMap":{"D6":1},"insufficient":false},{"id":"C","text":"把上次都喜欢的活动固定下来，隔段时间再约。","clue":"把喜欢的活动固定下来","scoreMap":{"D6":2},"insufficient":false,"aux":{"D3":1}},{"id":"D","text":"约去熟悉的地方，现场挑一个没试过的项目。","clue":"去熟地方试一个新项目","scoreMap":{"D6":-1},"insufficient":false}]},{"id":"Q31","scene":"你安静几天后","sceneId":"friend","primary":"D1","stem":"平时挺热闹的一个群，最近你几天没有主动说话。再点进去时，更常看到什么？","options":[{"id":"A","text":"群里有新话题，看到感兴趣的我就接两句。","clue":"群里照常有新话题","scoreMap":{"D1":0},"insufficient":false,"feedback":{"loop":"K4","direction":"mixed"}},{"id":"B","text":"大家照常聊，也有人特意问起我。","clue":"有人特意问起我","scoreMap":{"D1":0},"insufficient":false,"feedback":{"loop":"K4","direction":"mutual"}},{"id":"C","text":"群里安静了不少，等我出现又开始热闹。","clue":"等我出现才热闹起来","scoreMap":{"D1":0},"insufficient":false,"feedback":{"loop":"K4","direction":"oneway"}},{"id":"D","text":"很少有这样的群，暂时说不准。","clue":"这类情况暂时拿不准","scoreMap":{"D1":0},"insufficient":false,"feedback":{"loop":"K4","direction":"unknown"}}]},{"id":"Q32","scene":"两边朋友一起出行","sceneId":"partner","primary":"D3","stem":"你和对象准备邀请两边的朋友一起出去玩，其中几个人还没见过面。你通常会先做什么？","options":[{"id":"A","text":"按商量好的分工查路线，把车次和备选都记好。","clue":"按分工查好路线和备选","scoreMap":{"D3":2},"insufficient":false},{"id":"B","text":"主动凑齐可用的时间，问对方和同行的人能否一起。","clue":"主动凑齐大家可用时间","scoreMap":{"D3":-2},"insufficient":false},{"id":"C","text":"主动作个介绍，让还没见过的同行者先聊上。","clue":"介绍还没见过的同行者","scoreMap":{"D3":-1},"insufficient":false},{"id":"D","text":"把两人约定要带的东西备好，有变化及时说。","clue":"备齐约定要带的东西","scoreMap":{"D3":1},"insufficient":false}]},{"id":"Q33","scene":"同事忙不过来","sceneId":"work","primary":"D2","stem":"公司活动上，一位同事说手头几件事赶到一起，你多半先怎么回？","options":[{"id":"A","text":"请对方讲讲最怕哪件事耽误，我先听清楚。","clue":"先听最担心耽误哪件事","scoreMap":{"D2":-1},"insufficient":false},{"id":"B","text":"问现有哪些任务，帮忙排一个能照着做的顺序。","clue":"把任务排成能做的顺序","scoreMap":{"D2":1},"insufficient":false},{"id":"C","text":"指出一项眼下最紧的工作，给个立刻能试的做法。","clue":"给最紧的工作一个做法","scoreMap":{"D2":2},"insufficient":false,"aux":{"D4":-1}},{"id":"D","text":"先说几件事撞在一起确实难顶，听听想从哪里讲。","clue":"先说几件事撞在一起难顶","scoreMap":{"D2":-2},"insufficient":false}]},{"id":"Q34","scene":"一起选照片","sceneId":"partner","primary":"D4","stem":"和对象一起挑旅行照片，你更常先说什么？","options":[{"id":"A","text":"指出两张照片里光线或表情的小差别。","clue":"指出两张照片的小差别","scoreMap":{"D4":2},"insufficient":false},{"id":"B","text":"先说我比较喜欢哪一张，再问对方倾向哪张。","clue":"先说我比较喜欢哪张","scoreMap":{"D4":-1},"insufficient":false},{"id":"C","text":"直接选一张，说这张最符合我想留的画面。","clue":"直接选一张讲明理由","scoreMap":{"D4":-2},"insufficient":false},{"id":"D","text":"提起对方刚说的那一点，在另一张里找给对方看。","clue":"在另一张找刚提到的细节","scoreMap":{"D4":1},"insufficient":false}]},{"id":"Q35","scene":"留白之后","sceneId":"partner","primary":"D5","stem":"你和亲近的人说「这两天有点忙，过几天再聊」。后来更常发生什么？","options":[{"id":"A","text":"过几天，对方会主动问我忙完了没有。","clue":"对方主动问忙完了没有","scoreMap":{"D5":0},"insufficient":false,"feedback":{"loop":"K5","direction":"mutual"}},{"id":"B","text":"都按原来的节奏生活，下次自然接上。","clue":"按原节奏下次自然接上","scoreMap":{"D5":0},"insufficient":false,"feedback":{"loop":"K5","direction":"mixed"}},{"id":"C","text":"对方很少再主动找我，通常得我先联系。","clue":"通常得我先联系","scoreMap":{"D5":0},"insufficient":false,"feedback":{"loop":"K5","direction":"oneway"}},{"id":"D","text":"类似的情况不多，拿不准。","clue":"这类情况暂时拿不准","scoreMap":{"D5":0},"insufficient":false,"feedback":{"loop":"K5","direction":"unknown"}}]},{"id":"Q36","scene":"长期合作","sceneId":"work","primary":"D6","stem":"和同事长期合作同一件事，你总会回到哪种节奏？","options":[{"id":"A","text":"沿同一个目标走，隔段时间加一种新做法。","clue":"沿同个目标穿插新做法","scoreMap":{"D6":-1},"insufficient":false},{"id":"B","text":"换着试几套方法，每次复盘再挑下一套。","clue":"换着试方法再复盘","scoreMap":{"D6":-2},"insufficient":false},{"id":"C","text":"把已经顺手的一套做法保留下来，逐步做扎实。","clue":"把顺手的办法逐步做实","scoreMap":{"D6":2},"insufficient":false},{"id":"D","text":"这种情形我拿不准（不计分）。","clue":"这类情形暂时拿不准","scoreMap":{},"insufficient":true}]},{"id":"Q37","scene":"忙了一周","sceneId":"friend","primary":"D1","stem":"忙了一周，朋友约你晚饭，你更常从什么聊起？","options":[{"id":"A","text":"拿这周遇到的好笑事开场，大家轮着接几句。","clue":"从这周好笑的事聊起","scoreMap":{"D1":-2},"insufficient":false},{"id":"B","text":"从菜单或街上的新店说起，先聊点眼前的。","clue":"从菜单或街上的店聊起","scoreMap":{"D1":-1},"insufficient":false},{"id":"C","text":"问朋友这周过得怎样，挑其中一件多聊两句。","clue":"从朋友这周一件事聊起","scoreMap":{"D1":1},"insufficient":false},{"id":"D","text":"找时间把彼此这周最放在心上的事聊一聊。","clue":"聊彼此这周放在心上的事","scoreMap":{"D1":2},"insufficient":false}]},{"id":"Q38","scene":"一起动手","sceneId":"partner","primary":"D2","stem":"和对象一起做件小事，对方失手后有点懊恼，你先怎么回应？","options":[{"id":"A","text":"说重来一遍挺费劲，等缓过来再问要不要帮。","clue":"先回应重来挺费劲","scoreMap":{"D2":-2},"insufficient":false},{"id":"B","text":"一起把步骤捋一遍，找出可以马上重做的那步。","clue":"找出能马上重做的一步","scoreMap":{"D2":2},"insufficient":false},{"id":"C","text":"请对方先歇一歇，有想说的我听着。","clue":"先歇一歇有话就听","scoreMap":{"D2":-1},"insufficient":false},{"id":"D","text":"指出我看到的一个卡点，问要不要换个做法。","clue":"指出卡点问要不要换做法","scoreMap":{"D2":1},"insufficient":false}]},{"id":"Q39","scene":"新任务开始","sceneId":"work","primary":"D3","stem":"同事们接到一个还没分工的新任务，你更常怎么加入？","options":[{"id":"A","text":"待分工定下来，认领一项并跟进到交付。","clue":"认领一项跟进到交付","scoreMap":{"D3":2},"insufficient":false,"aux":{"D6":1}},{"id":"B","text":"把能互相补上的同事介绍给彼此，方便商量。","clue":"介绍能互相补上的同事","scoreMap":{"D3":-1},"insufficient":false},{"id":"C","text":"问目前缺哪一手，接下适合我的一小块。","clue":"找一小块接下来做","scoreMap":{"D3":1},"insufficient":false},{"id":"D","text":"把相关同事约到一起，先对齐各自能做什么。","clue":"约相关同事对齐能做什么","scoreMap":{"D3":-2},"insufficient":false}]},{"id":"Q40","scene":"问过你之后","sceneId":"friend","primary":"D4","stem":"朋友来问一个拿不定主意的问题，你认真说了自己的看法。下一次他再找你时，通常会？","options":[{"id":"A","text":"带着新的想法来，想听听我的意见。","clue":"带着新想法来听意见","scoreMap":{"D4":0},"insufficient":false,"feedback":{"loop":"K6","direction":"mixed"}},{"id":"B","text":"告诉我上次怎么选的，也说说自己的判断。","clue":"也说说自己的判断","scoreMap":{"D4":0},"insufficient":false,"feedback":{"loop":"K6","direction":"mutual"}},{"id":"C","text":"直接把几个选项发来，让我替他选一个。","clue":"让我替他选一个","scoreMap":{"D4":0},"insufficient":false,"feedback":{"loop":"K6","direction":"oneway"}},{"id":"D","text":"很少有人这样问我，暂时拿不准。","clue":"这类情况暂时拿不准","scoreMap":{"D4":0},"insufficient":false,"feedback":{"loop":"K6","direction":"unknown"}}]}],"results":[{"id":"K1","title":"把话聊透才安心","short":"深谈回路","code":"谈","keywords":["慢慢聊","先听完","把话说完"],"oneLine":"你很容易让一次普通的聊天，变成一场原本没打算说出口的谈心。","profile":{"primary":{"dim":"D1","pole":"right"},"secondary":{"dim":"D2","pole":"left"}},"sections":{"signal":"你总走的第一步，是把一次聊天慢慢展开。比起把场子炒热，你更愿意找一个谈得来的人：别人开口时，你习惯先听完，再回应他的感受，不急着把话题带到结论上。饭后再走一段路，散场后多坐一会儿，一句「还好」就这样被聊成了实话。","attract":"对方怎样接，决定这个循环往哪边转。有人会把你说过的话带回下一次见面，过几天问你后来怎么选；也有人习惯了把心事交给你，却很少问起你的近况。前一种让深谈有来有往，后一种让你慢慢成为固定倾听者。","scenes":{"friend":"朋友之间，这个循环常在一顿不赶时间的饭、散场后多走的一段路里重演：你先把近况说完，或者先听对方说完，话接着上次没说完的地方继续。","work":"同事之间，它常出现在散会后单独聊的几句里：你先听完对方的顾虑，再说自己的判断，卡住的地方反而更容易说清楚。","partner":"和亲近的人之间，它常在一个安静的晚上重演：各自在意的事慢慢说，不急着确认什么，聊得完整比聊得热闹更留下印象。"},"boundary":"深谈容易变成一方一直在听，也容易把一次聊天拖到太晚。你可以先约定时间和情绪余量，也说清自己今晚愿意聊到哪一步，别让每次都聊到筋疲力尽：「我今晚能聊二十分钟，剩下的我们改天再说。」","feedback":["当你也有心事的时候，谁愿意听你慢慢说完？"],"tension":"你的优势是愿意把一件复杂的事慢慢聊透，对方会觉得被认真对待。可能的取舍是：愿意深聊的人不一定随时有空，时间和情绪余量都需要提前说清；如果对方只想要一个快速答案，这段聊天会显得太长。"},"share":"我喜欢把一句「还好」，聊到终于可以说实话。","illustration":"k1_talk","titleBreak":4,"honor":"心事中转站","contrast":"本来只是问了一句「最近怎么样」，回过神来，两个人已经多走了三条街。","quote":"我喜欢把一句「还好」，聊到终于可以说实话。","discuss":"有没有一个人，每次和他聊天都会忘记时间？","loopBranch":{"mutual":"从你的答卷看，这段循环多半是双向的：你听对方说完，对方也愿意停下来听你说。深谈因此越聊越深，而不是一个人单方面倾诉。","mixed":"从你的答卷看，对方听完之后常接着分享自己的经历——有来有往，两个人的故事轮着讲。也可以顺着对方的经历，继续交换彼此的故事。","oneway":"从你的答卷看，你更容易成为固定倾听者：对方聊完自己的事，却很少问你过得怎么样。这正是这个循环最值得留意的地方——当你也有心事时，谁愿意听你慢慢说完？","unknown":"你还没拿准对方会怎样接你的心事。下次你也提起一件不顺心的事时，留意对方是停下来听，还是很快聊回自己——那一刻就是循环的答案。"}},{"id":"K2","title":"爱把下一站发进群的人","short":"同行回路","code":"行","keywords":["新尝试","先约上","边做边调"],"oneLine":"嘴上说着去哪儿都行，等大家回过神来，你已经把三个有意思的地方发进群了。","profile":{"primary":{"dim":"D6","pole":"left"},"secondary":{"dim":"D3","pole":"left"}},"sections":{"signal":"你总走的第一步，是把「想试试」变成一次具体的邀约。有朋友发来一个没去过的活动，你可能先问还有没有位置，顺手把时间发给感兴趣的人。熟悉的行程里也会留出几个可随时改动的地方，走到现场再一起选。","attract":"对方怎样接，决定这个循环往哪边转。有人会接下你转来的活动链接，隔天查好路线，下一次自己找个新去处；也有人每次都说想去，最后等你把时间地点全部定好。前一种是轮流发起，后一种让你慢慢成为默认组织者。","scenes":{"friend":"朋友之间，这个循环常从一次没试过的活动开始：报一个都没去过的课程，或者换一条没走过的路线。一起去过的新地方，会成为下次见面的理由。","work":"同事之间，它常在试一个新做法或新工具时重演：先小范围试一次，边用边改，你负责把想法落到一次真实的尝试上。","partner":"和亲近的人之间，它常在没去过的地方重演：新鲜的路线让两个人都有话可说，也更容易看出对方怎么应对陌生情况。"},"boundary":"你总爱找下一件有意思的事。只是新点子接连出现时，上一次大家还没玩够的活动，可能就被新的安排挤到了后面。偶尔问一句「上次那个还想继续吗」，也能让一段同行多一点下文。想自己去的时候也可以直说：「这次我想自己去，下次有新的再叫你。」","feedback":["如果这次你不安排，谁会主动把下一站发给你？"],"tension":"你的优势是愿意把一个想法变成一次真实的尝试，也爱招呼身边的人一起。可能的取舍是：一直追新的事，容易让已经熟起来的活动断掉；对方如果更想稳定地做一件事，你们的节奏会对不上。"},"share":"下一站没去过的地方，我总想找同行的人一起去。","illustration":"k2_explore","titleBreak":4,"honor":"爱找下一站的人","contrast":"嘴上说随便，身体已经在查路线——下一站，常常先从你这里开始。","quote":"下一站没去过的地方，我总想找同行的人一起去。","discuss":"你最近一次被拉去试新东西，是自愿的吗？","loopBranch":{"mutual":"从你的答卷看，这段同行多半是双向的：你发起一次，下一次也有人主动把新活动发给你。探索因此轮流发生，而不是永远由你组织。","mixed":"从你的答卷看，下一次不全靠你发起：有人会提起上次很好玩，大家一起商量。商量时你愿意接话，下一站就这样在来往里定下来。","oneway":"从你的答卷看，你更容易成为默认组织者：大家都说还想去，最后又等你安排。这正是这个循环最值得留意的地方——如果这次你不安排，谁会主动把下一站发给你？","unknown":"你还没拿准下一次会由谁发起。下次试完一个新活动后先不提下一次，看看谁会先开口——那一刻就是循环的答案。"}},{"id":"K3","title":"想把事情做完的人","short":"共事回路","code":"稳","keywords":["做完","按步骤来","有回音"],"oneLine":"大家最后都会想到你——因为你接手的部分，愿意给个下文。","profile":{"primary":{"dim":"D3","pole":"right"},"secondary":{"dim":"D6","pole":"right"}},"sections":{"signal":"一群人刚开始商量的时候，你未必是说话最多的那个。可到了事情真的要交的时候，大家很容易想到你。因为你接手的部分愿意给个下文：东西准备好了会说一声，发现哪里缺了，也会顺手补上。","attract":"对方怎样接，决定这个循环往哪边转。有人愿意拿出同样的认真和你一起做事，交接时带好自己的那份资料；也有人开始习惯等你收尾，把任务全部留到你这里。前一种让可靠互相成立，后一种让你慢慢成为默认负责人。","scenes":{"friend":"朋友之间，这个循环常在需要长期坚持的事里重演：一起报个班，或者互相提醒着把一件事做完。信任是从每次按时出现里攒出来的。","work":"同事之间，它常在流程清楚、分工明确的事上重演：你把资料和进度备好，别人不用反复来问，时间一长，大家知道哪一摊可以交给你。","partner":"和亲近的人之间，它常从一件具体的事开始重演：一起准备一次出行，或者把一个计划执行到底。事情做完了，关系也有了继续往下走的理由。"},"boundary":"可靠容易被当成什么都能接，也容易让你自己不好意思拒绝。别人把事都推过来时，你可以说明自己负责到哪一步，也把需要别人接手的部分讲清楚，别默默全收下：「这一块我可以负责到底，那一块得有人接手。」","feedback":["有一天你真的忙不过来，谁会接过你手里的事？"],"tension":"你的优势是愿意给回音，长期下来容易攒下信任。可能的取舍是：稳定的节奏容易被当成理所当然，累的时候也容易硬撑；如果你从不说明自己的限度，别人可能以为你永远有时间，也不需要帮忙。"},"share":"我愿意认真接手，但也值得有人替我兜一次底。","illustration":"k3_steady","titleBreak":5,"honor":"接手有回音的人","contrast":"不抢功、不催人，事情却总在你手里落地——久而久之，大家最后都会想到你。","quote":"我愿意认真接手，但也值得有人替我兜一次底。","discuss":"你有没有只是帮了一次忙，后来就成了固定负责人的经历？","loopBranch":{"mutual":"从你的答卷看，这段共事多半是双向的：你按时交付，对方在你抽不开身时也会主动重新分配。可靠因此是互相的，而不是单方面的兜底。","mixed":"从你的答卷看，你抽不开身时，大家会先问清你还能做哪部分，再一起调整——调整是商量着来的，不用你一个人兜底。","oneway":"从你的答卷看，你更容易成为最后收尾的人：你忙不过来时，事情先放着等你回来。这正是这个循环最值得留意的地方——有一天你真的忙不过来时，谁会主动接过你的那一份？","unknown":"你还没拿准自己抽不开身时大家会怎样。下次真的腾不出手时，留意谁会先接过你那一份——那一刻就是循环的答案。"}},{"id":"K4","title":"从一句闲话开始熟起来","short":"闲聊回路","code":"轻","keywords":["先开口","接个梗","聊得开"],"oneLine":"你先开口，熟络就这样一次次发生——你的关系，常常始于一句闲话。","profile":{"primary":{"dim":"D1","pole":"left"},"secondary":{"dim":"D5","pole":"left"}},"sections":{"signal":"你总走的第一步，是从一件小事把话打开，不用先想好要说什么。群里顺手接个梗，聚会里先开口让气氛松下来，别人紧张时先开个玩笑。日常和近况你愿意随口说，也愿意问对方；能随口聊上几句、彼此不设防，就已经够好了。","attract":"对方怎样接，决定这个循环往哪边转。有人会把一张好笑的照片发给你，下次见面把上次的话接起来，你不在时也会问起你；也有人习惯了等你热场，你一安静，场子就冷下来。前一种让熟络自己延续，后一种让气氛总要靠你维持。","scenes":{"friend":"朋友之间，这个循环常在一顿轻松的饭、群里随口接的几句话里重演：不用提前定好聊什么，见面的理由可以只是顺路。","work":"同事之间，它常在茶水间、午饭时重演：顺手帮对方接一句话，工作上的事带着一点玩笑说出来，往往更容易往下推进。","partner":"和亲近的人之间，它常从一件小事聊起重演：最近看到的、刚吃到的、路上遇到的。聊得没负担，本身就是下次再见的理由。"},"boundary":"随口的亲近容易被当成随时有空，也容易让你在不想说话的时候还接着聊。你可以说自己这会儿不方便，也可以说明白什么时候能聊，不必为了不扫兴而一直陪着：「这会儿我不太方便，晚点再聊几句。」","feedback":["当你不想活跃气氛时，谁还愿意陪你坐一会儿？"],"tension":"你的优势是愿意先开口聊小事，拘谨的人在你身边也容易自然一点。可能的取舍是：随口的亲近容易被当成可以随时打扰，热闹的场合也容易让人只记住你爱开玩笑；真到需要认真谈一件事的时候，对方未必会马上想到找你。"},"share":"我先开口，熟络就这样开始。","illustration":"k4_chat","titleBreak":5,"honor":"爱用闲话开场的人","contrast":"没什么正经话题，却常常聊到散场还不想走——你的关系，常常始于一句闲话。","quote":"我先开口，熟络就这样开始。","discuss":"你和最好的朋友，第一句话聊的是什么？","loopBranch":{"mutual":"从你的答卷看，这段闲聊多半是双向的：你安静几天，也有人特意问起你。气氛不是只靠你一个人维持，熟络因此能自己延续。","mixed":"从你的答卷看，你安静几天，群里照常有新话题；看到感兴趣的，你接两句。气氛不全靠你维持，熟络在来往里延续。","oneway":"从你的答卷看，气氛更容易靠你维持：你不在，群里就安静不少。这正是这个循环最值得留意的地方——当你不想活跃气氛时，谁还愿意陪你坐一会儿？","unknown":"你还没拿准自己安静下来时大家会怎样。下次几天不主动说话，再点进去看看——那一刻就是循环的答案。"}},{"id":"K5","title":"先把留白说清楚的人","short":"分寸回路","code":"度","keywords":["说清范围","留意细节","留出余地"],"oneLine":"你先把边界说清，留白之后对方怎样回来，决定这个循环往哪边转。","profile":{"primary":{"dim":"D5","pole":"right"},"secondary":{"dim":"D4","pole":"right"}},"sections":{"signal":"你总走的第一步，是把相处里的分寸说清楚。时间和精力怎么用、哪些事可以帮到哪一步，你会讲明白，不替对方做决定，也给对方留出自己决定的空间。你留意得到谁被冷落、哪句话被随口提过；说得不多，但常常说到点子上。","attract":"对方怎样接，决定这个循环往哪边转。有人珍惜这点余地，按你给的节奏靠近，说完也不催你表态，留白之后还会记得回来；也有人把留白读成不需要联系，慢慢就不再主动。前一种让空间成为信任，后一种让你总要先开口把关系接回来。","scenes":{"friend":"朋友之间，这个循环常在各自忙完一段再见面时重演：不用事无巨细地汇报，见面时把攒了一阵的话说完，反而更亲近。","work":"同事之间，它常在把分工和时限先讲清楚时重演：你把能帮的范围说明白，对方不必反复来确认，合作也不需要额外的人情。","partner":"和亲近的人之间，它常在按彼此都舒服的节奏靠近时重演：你说清自己需要多少独处的时间，对方也能按自己的步子来，不用靠猜测维持热度。"},"boundary":"留一点空间，也留一个能回来碰面的时间。你可以告诉对方眼下想把精力放在哪里，再说何时愿意继续聊。可以试着说：「我今晚想自己待一会儿，明早吃饭时我们接着聊。」","feedback":["在你主动留出空间以后，谁还会记得回来找你？"],"tension":"你的优势是把话说清楚：，相处不必靠猜。可能的取舍是：分寸说多了，容易显得有距离；你留意到的细节如果一直不说，对方可能根本不知道你在意。留白和靠近之间，需要你主动给一次明确的信号。"},"share":"我把留白说清楚，也把回来找你的时间说清楚。","illustration":"k5_measure","titleBreak":4,"honor":"自带舒适距离","contrast":"看着有点距离感，却总有人把心里话留给你——分寸感，有时候是最好的邀请函。","quote":"我把留白说清楚，也把回来找你的时间说清楚。","discuss":"你觉得留白和冷淡的界线在哪？","loopBranch":{"mutual":"从你的答卷看，这段留白多半是双向的：你说过几天再聊，对方过几天真的会主动问你忙完了没有。空间因此成为信任，而不是距离。","mixed":"从你的答卷看，你们按原来的节奏生活，下次自然接上。只是接上的那一下由谁先开口，还不固定——偶尔由你先约一次具体时间。","oneway":"从你的答卷看，留白之后对方容易低估你的联系需求：很少再主动找你，通常得你先联系。这正是这个循环最值得留意的地方——在你主动留出空间以后，谁还会记得回来找你？","unknown":"你还没拿准留白之后对方会怎样。下次说完「过几天再聊」，留意谁先回来敲门——那一刻就是循环的答案。"}},{"id":"K6","title":"常被问意见的人","short":"直言回路","code":"直","keywords":["给判断","说利弊","不绕弯"],"oneLine":"很多人拿不定主意时会想问问你，因为你通常愿意给出一个明确的判断，也说得清理由。","profile":{"primary":{"dim":"D2","pole":"right"},"secondary":{"dim":"D4","pole":"left"}},"sections":{"signal":"你总走的第一步，是给出一个明确的判断。遇到别人说事情卡住，你常先找出可以动的那一步；有人拿着草稿来问，你可能指出最影响理解的一段，并说清换个位置有什么好处。对方听到的是一份说得清理由的意见，可以照着试，也可以拿来比较。","attract":"对方怎样接，决定这个循环往哪边转。有人听完会把自己的判断也说出来，带着试验结果回来和你对照；也有人习惯了把决定交给你，下一次直接把几个选项发来等你选。前一种是交换判断，后一种让你慢慢承担起替别人做决定的责任。","scenes":{"friend":"朋友之间，这个循环常在你有明确看法时重演：对方来问，你就给判断和理由；对方还没准备好听的时候，先问一句他现在想不想听。","work":"同事之间，它常在需要拿主意的环节重演：你把选项和风险列清楚，理由也说在前面，别人能省下反复讨论的时间。","partner":"和亲近的人之间，它常在把喜欢什么、不喜欢什么直接说清楚时重演：不用暗示让对方猜，关系反而少走弯路。"},"boundary":"直接容易被当成替人做决定。你可以给判断，说完就停，把决定权还给对方，也别在对方只是想倾诉的时候硬给方案，先问一句对方想听什么：「这是我的判断，最后由你决定。」","feedback":["当你自己也拿不定主意，谁会认真听你讲完？"],"tension":"你的优势是愿意把判断和利弊说清。可能的取舍是：判断给得太快，容易盖过对方自己的感受；说话直接的人也会被误解为强势，需要先问一句。如果对方还没准备好听，清楚的答案反而会变成压力。"},"share":"我的意见可以借你参考，决定还是留给你自己。","illustration":"k6_direct","titleBreak":4,"honor":"朋友圈人形参谋","contrast":"你以为自己只是随口提个建议，对方已经把两个方案都发过来，等你选了。","quote":"我的意见可以借你参考，决定还是留给你自己。","discuss":"朋友问你怎么办时，你会先给建议，还是先问他想怎么选？","loopBranch":{"mutual":"从你的答卷看，这段商量多半是双向的：对方听完你的判断，也会说说自己的想法。意见因此是交换，而不是单方面的拍板。","mixed":"从你的答卷看，对方会带着新的想法来听你的意见——他先有了自己的想法，再来和你商量。你可以说出自己的判断，也听听对方准备怎样选择。","oneway":"从你的答卷看，你更容易承担决策责任：对方直接把选项发来，让你替他选。这正是这个循环最值得留意的地方——当你自己也拿不定主意，谁会认真听你讲完？","unknown":"你还没拿准对方问过你之后会怎样。下次认真给完看法，留意他下一次是带着判断来，还是带着选项来——那一刻就是循环的答案。"}}],"states":[{"id":"MIX","title":"两套关系剧本轮着上演","short":"双循环","oneLine":"你的关系循环有两套，换个场合就换一套——具体组合写在称号里。","sections":{"signal":"你的答卷里有两种循环同时在线，强度接近。它们可能在同一段关系里轮流出现，也可能分别落在两种关系里：一种是你先走的那一步，另一种也是。","attract":"对方怎样接两种步法，决定两套剧本各自往哪边转。看看哪一种更容易得到双向的回应，哪一种更容易变成单向承担。","scenes":{"friend":"朋友之间，两种步法常在散场和再约时轮换出现。","work":"同事之间，两种步法常在分工和交接时轮换出现。","partner":"和亲近的人之间，两种步法常在聊天和安排时轮换出现。"},"boundary":"如果两个邀约撞在一起，可以明说自己能答应哪一个，给另一件事一个具体时间：「今晚我想先把这件事做完，周六再一起去逛？」","feedback":["两套剧本里，哪一套让你更累？"],"tension":"同一个人可能在群里让气氛松下来，散场后又愿意多听几句。两种步法给对方不同的靠近机会，精力有限时，先答应自己愿意投入的那一段。"},"share":"我的关系剧本有两套，轮着上演。","illustration":"mix_two","titleBreak":5,"honor":"两套剧本的人","contrast":"在一种关系里是这个样子，换一种关系又像换了个人——两套剧本，都是你。","quote":"我的关系剧本有两套，轮着上演。","discuss":"两套剧本里，哪一套更像你自己？","comboCopy":{"K1+K2":{"honor":"深聊又出发的人","quote":"聊得透，也走得远——我的剧本有两套。","contrast":"安静时爱把话聊透，出门时又总有下一站。","discuss":"你更想跟我深聊，还是去个新地方？"},"K1+K3":{"honor":"听得完也兜得住的人","quote":"心事我愿意听完，事情我也愿意接手。","contrast":"倾诉时找你，收尾时也找你——两种信任都落在你身上。","discuss":"你找我，更多是聊天还是办事？"},"K1+K5":{"honor":"有分寸的倾听者","quote":"我愿意听你说，也懂得留一点空白。","contrast":"深谈有深度，留白有分寸——靠近你不用猜。","discuss":"跟我相处，你更珍惜被听完还是有空间？"},"K1+K6":{"honor":"先听完再给判断的人","quote":"先听你说完，我再说我的判断。","contrast":"倾听和直言在你身上排好了顺序。","discuss":"你找我，是想被听完还是想听判断？"},"K2+K3":{"honor":"发起又收尾的人","quote":"下一站我来找，收尾也常是我。","contrast":"出发时你在前面，落地时你也在——全程都有你。","discuss":"跟我做事，你更依赖我发起还是收尾？"},"K2+K4":{"honor":"热闹出发搭子","quote":"有我在，场子热，下一站也有。","contrast":"气氛你来带，活动你来约——快乐是双份的。","discuss":"跟我出去，哪一次最热闹？"},"K2+K5":{"honor":"自在同行者","quote":"一起去新地方，也各自留一点空白。","contrast":"探索有劲头，相处有分寸。","discuss":"跟我同行，你更享受出发还是留白？"},"K2+K6":{"honor":"边出发边参谋的人","quote":"下一站我来定，理由也给你讲清。","contrast":"行动和判断一起上，跟着你不迷路。","discuss":"跟我出门，你更信我的路线还是判断？"},"K3+K4":{"honor":"认真又热闹的人","quote":"事情交给我，气氛也交给我。","contrast":"收尾靠你，热场也靠你——大家最后都会想到你。","discuss":"你找我，更多是办事还是聊天？"},"K3+K5":{"honor":"有边界的定心丸","quote":"这一块我负责到底，那一块得有人接手。","contrast":"可靠有下文，边界也说得清。","discuss":"你觉得认真接手和有边界，哪个更难得？"},"K3+K6":{"honor":"能拍板能落地的人","quote":"判断我来给，事情我也做完。","contrast":"参谋和收尾是同一个人，难怪总被找上门。","discuss":"你找我，是想听判断还是想托付事情？"},"K4+K5":{"honor":"热闹又有分寸的人","quote":"聊得开，也留得住空白。","contrast":"闲话拉近距离，留白保住舒服。","discuss":"跟我相处，你更喜欢热闹还是安静？"},"K4+K6":{"honor":"接梗又直言的人","quote":"玩笑愿意接，判断也愿意给。","contrast":"轻松时有梗，认真时有话——两种都找你。","discuss":"你找我，是想笑一笑还是想听实话？"},"K5+K6":{"honor":"有分寸的参谋","quote":"意见借你参考，决定留给你自己。","contrast":"判断明确，边界也明确——靠近你不被推着走。","discuss":"你更珍惜我的判断，还是我的分寸？"}}},{"id":"UNFORMED","title":"步法还在摸索中","short":"未形成匹配","oneLine":"这次没有哪一种关系循环达到完整匹配门槛——不是没有步法，是还没形成清晰的一种。","sections":{"signal":"六种关系循环这次都没有达到入选门槛，所以先不给你硬套一套剧本。没入选可能有几种原因：各维倾向都比较温和，或某一维突出但搭配的那一维没跟上，或分数接近却缺双维方向证据。这只能说明循环还没形成清晰匹配，不能说明你已经有好几种步法轮着用。","attract":"对方怎样接，仍然值得留意：有人把上次聊的事带回来，有人为下一次活动发一条具体邀请。哪一种回应让你愿意继续接下去，哪一种就可能先长成你的步法。","scenes":{"friend":"朋友之间，可以先留意自己更常从哪一步开始：先开口、先听完，还是先把下一次约出来。","work":"同事之间，可以先留意自己更常接下哪一块：发起、收尾，还是给判断。","partner":"和亲近的人之间，可以先留意自己更常怎样靠近：聊深一点，还是先留一点空白。"},"boundary":"手上有好几个邀约时，给自己一次挑选时间的机会：「我想先看一下这周安排，明天告诉你哪天可以。」","feedback":["哪一种场合里，你的第一步最不费力？"],"tension":"步法还没定型时，把相似处境放在一起对照，就更容易看见自己什么时候会把话继续往里聊，什么时候只想随口接一句。"},"share":"不急着给关系下定义，下一次相处再给答案。","illustration":"unformed","honor":"关系步法探索中","contrast":"你不是没有自己的步法，只是这次的选择还没有形成一种清晰的循环。","quote":"不急着给关系下定义，下一次相处再给答案。","discuss":"你在哪种关系里，最容易走出自己的第一步？","titleBreak":3},{"id":"INSUFFICIENT","title":"循环样本还不够","short":"待补样本","oneLine":"有些场景你还拿不准，样本不够，先把空栏留着，遇见了再补。","sections":{"signal":"下面列出了你选「拿不准」的场景。已经答得具体的部分仍然留下了线索：你在一道题里选了怎样开口，在另一道题里选了怎样接过一件事。","attract":"先从清楚的相处细节读起。谁接了一句话，谁真的把约好的时间留下，等有了这些动作，再看循环往哪边转。","scenes":{"friend":"与朋友相处时，留下一条熟悉的小线索就够了。","work":"与同事合作时，想一次做过交接的事就够了。","partner":"与亲近的人相处时，从熟悉的消息往来想起就够了。"},"boundary":"遇到暂时拿不准的邀约，给双方一句可以接着说的话：「我还没想清楚这周能腾出哪天，晚点查过再告诉你。」","feedback":["哪一种相处场景，你到现在还没经历过？"],"tension":"几个空栏有各自的来由。有的场景近来没见过，有的场景见过却没有固定应对。下一次从最熟悉的一栏开始补。"},"share":"空栏先留着，遇见了再补。","illustration":"unformed","honor":"循环样本收集中","contrast":"答得出的部分已经有线索，空着的部分只是还没轮到发生。","quote":"空栏先留着，遇见了再补。","discuss":"哪一种相处场景，你到现在还没经历过？","titleBreak":3}],"resultRules":{"minAnswered":40,"insufficientIfInfoAnswers":3,"primaryPoleMin":58,"matchMin":59,"mixGap":3,"regularMin":52,"weights":{"primary":0.65,"secondary":0.35}}};
+const embeddedData={"testMeta":{"title":"为什么你总遇到同一种人","subtitle":"40个熟悉的相处瞬间——测的是你常走的第一步，和对方怎样回应；看看换了不同的人，为什么有些故事还是那么熟悉。","questionCount":40,"timeFrame":"想着那些反复出现在你生活里的人，按你平时的样子选"},"dimensions":[{"id":"D1","name":"循环入口","left":{"label":"轻松热场","desc":"进入新场合先开口，用玩笑和接梗把气氛带起来。"},"right":{"label":"认真深聊","desc":"偏好一对一或小范围，先听对方讲完，再聊各自在意的事。"},"poleCopy":{"left":"你更常从一件小事把话打开：先开口、接个梗、让场子松下来。热闹的场合你容易上手，也愿意让拘谨的人先放松下来；群里的气氛冷了，你常是那个先把话接上的人。","mid":"热闹时你能接住，安静时也能聊几句；哪种入口更舒服，取决于当时在场的人、话题和你当天的状态。","right":"你更愿意把一次聊天慢慢展开：找谈得来的人，听对方讲完，再说到各自在意的事。比起把场子炒热，你更在意聊得深不深；人多的地方你也能待，但更想找一个人把话说完。"}},{"id":"D2","name":"你常扮演的支持角色","left":{"label":"共情回应","desc":"先接住对方的情绪，陪他缓一缓，再谈事情。"},"right":{"label":"清晰建议","desc":"把事情拆成几步，说清利弊，给出下一步做法。"},"poleCopy":{"left":"同事讲项目有变、朋友拿不定主意时，你多半先请对方把经历讲完，或说一说这段经历里最难受的地方。留一轮完整的时间听，之后再决定要不要一起找做法。","mid":"你既能先听对方把话说完，也能给出一两步做法；先共情还是先给办法，看事情大小和对方当时的状态。","right":"碰到一件事卡住，你较常顺着手头已有的办法，把能试的步骤找出来。说一说眼下先做哪一步、几个选项各有什么影响，对方就有一份可以拿来比较的具体意见。"}},{"id":"D3","name":"你在关系里的位置","left":{"label":"主动连接","desc":"主动认识新的人，发起约局、拉群、串场，把人连起来。"},"right":{"label":"稳定参与","desc":"把手上的部分稳稳做完，提前备好流程，需要时在场。"},"poleCopy":{"left":"你常是那个先把人连起来的人：主动认识还没说过话的人，发起一次见面，把不同的人拉到同一场里，有事也会主动去问进度；事情冷下来时，你会先去点一把火。","mid":"有些事你会先把相关的人叫到一起，也有些事你会按约定把手上那一块做完。分工有没有定、同伴是否见过面，都会影响你从哪一步加入。","right":"你更常把接下的事稳稳做完：提前备好流程和资料，交代的部分不用别人催，平时不多话，需要时一定在场；大家忙不过来时，你多半是那个能把缺口补上的人。"}},{"id":"D4","name":"说话的惯用姿势","left":{"label":"鲜明观点","desc":"直接表态、说清好恶，一句话讲清立场。"},"right":{"label":"细腻观察","desc":"记住谁说过什么，留意谁被冷落，先听完再补一个角度。"},"poleCopy":{"left":"讨论一部片子、一趟行程或一份草稿时，你常愿意先说自己的判断。你可以直接点出更喜欢的做法，也可以给一句理由，让对方知道你最在意的是哪一处。","mid":"有话你能直接说，也会先看一圈再开口；是鲜明表态还是细腻观察，看讨论的场合、对象和你当时有多在意。","right":"你留意得到别人容易忽略的东西：谁说过什么、谁一直没开口、哪件小事被随口提过。你更常先听完，再补一个别人没提到的角度；说得不多，但常常说到点子上。"}},{"id":"D5","name":"靠近的距离","left":{"label":"开放亲近","desc":"很快分享日常，让对方随时能找到自己。"},"right":{"label":"清楚留白","desc":"说清时间和精力，保持一点节奏，不替对方做决定。"},"poleCopy":{"left":"你愿意把日常顺手说出来，也能给正在进行的聊天多留一点时间。朋友问起一件私事时，你可能顺着话题讲下去；自己的安排可挪动时，也可能为了好好聊一次稍作调整。","mid":"有时你愿意多聊几句、多帮一把，有时也会把时间和精力说清楚；亲近和留白之间，你按事情和状态调整。","right":"你常用具体的话交代相处的范围，比如先说今晚能聊到几点，或说明同事的稿子你可以帮看一遍。答应的部分有个清楚的边界，也给彼此留出一段可自行安排的时间。"}},{"id":"D6","name":"一起过日子的方式","left":{"label":"共同探索","desc":"看到新活动先报名，换着玩法，边做边调。"},"right":{"label":"持续经营","desc":"报固定的班、按已有流程做扎实，和同一批人慢慢熟。"},"poleCopy":{"left":"你更容易被没试过的东西打动：看到新活动先报名或先约人，遇到新机会愿意边做边调，也喜欢和不同的人换着搭伴。空出来的时间，你多半会留给没去过的地方和没玩过的玩法。","mid":"你会跟朋友试新活动，也能把顺手的环节多练几次。看看活动本身有没有值得钻研的地方、这一次约的是谁，再决定下回沿用还是换一种。","right":"你更享受把一件事慢慢做熟：报固定的班，按已有的流程把每一步做扎实，和同一批人越待越有默契。比起换新玩法，你更愿意把一门东西练到顺手为止。"}}],"questions":[{"id":"Q01","scene":"陌生的聚会","sceneId":"partner","primary":"D1","stem":"一个和你关系很近的人，带你去参加一场大多数人都不认识的聚会。刚坐下来时，你通常会怎么开场？","options":[{"id":"A","text":"找个聊得来的人，听听对方近来在意的事。","clue":"找一人聊近来在意的事","scoreMap":{"D1":2},"insufficient":false},{"id":"B","text":"先跟身边几个人说笑，把话带起来。","clue":"开口把气氛带起来","scoreMap":{"D1":-2},"insufficient":false,"aux":{"D3":-1}},{"id":"C","text":"接一句桌上正在聊的，先跟着聊几句。","clue":"顺着桌上的话题接话","scoreMap":{"D1":-1},"insufficient":false},{"id":"D","text":"顺着一个人的话多问一句，看看能聊到哪。","clue":"沿一个人的话多问一句","scoreMap":{"D1":1},"insufficient":false}]},{"id":"Q02","scene":"项目有变","sceneId":"work","primary":"D2","stem":"同事说手上的项目突然改了方向，你通常先回什么？","options":[{"id":"A","text":"跟对方梳理有哪两条路，各有什么影响。","clue":"梳理两条路的影响","scoreMap":{"D2":1},"insufficient":false},{"id":"B","text":"请对方先把改动讲完，再问哪里最费劲。","clue":"先听改动哪里最费劲","scoreMap":{"D2":-1},"insufficient":false},{"id":"C","text":"把手头的事排一遍，指出眼下可先做哪件。","clue":"排出眼下可先做的事","scoreMap":{"D2":2},"insufficient":false},{"id":"D","text":"问对方现在最泄气的是哪一段，先听一会儿。","clue":"先听最让人泄气的一段","scoreMap":{"D2":-2},"insufficient":false}]},{"id":"Q03","scene":"朋友出游","sceneId":"friend","primary":"D3","stem":"几个朋友约着周末出门，你总会接下哪一摊？","options":[{"id":"A","text":"问大家哪天能来，把时间和集合点定下来。","clue":"问齐时间定集合点","scoreMap":{"D3":-2},"insufficient":false},{"id":"B","text":"等大家有了安排，认领一路要带的东西。","clue":"认领要带的东西","scoreMap":{"D3":1},"insufficient":false},{"id":"C","text":"认领交通，提前把往返班次和备选路线查齐。","clue":"提前查齐往返路线","scoreMap":{"D3":2},"insufficient":false,"aux":{"D6":1}},{"id":"D","text":"招呼还没表态的朋友，问要不要一起去。","clue":"邀请还没表态的朋友","scoreMap":{"D3":-1},"insufficient":false}]},{"id":"Q04","scene":"帮同事看稿","sceneId":"work","primary":"D4","stem":"同事请你看一份草稿，回信的开头更像什么？","options":[{"id":"A","text":"标出一处读起来顺的地方，说说是哪个细节。","clue":"说出读顺的一个细节","scoreMap":{"D4":1},"insufficient":false},{"id":"B","text":"写下我对整份稿子的判断，再说一句理由。","clue":"先写对全稿的判断","scoreMap":{"D4":-2},"insufficient":false},{"id":"C","text":"把前后两处容易读岔的句子并排摘出来。","clue":"摘出前后读岔的句子","scoreMap":{"D4":2},"insufficient":false},{"id":"D","text":"先说我觉得哪一段该挪到开头。","clue":"直接指出该挪的一段","scoreMap":{"D4":-1},"insufficient":false}]},{"id":"Q05","scene":"帮对象拿主意","sceneId":"partner","primary":"D5","stem":"对象拿不定一件小事，发消息来问你，你通常会？","options":[{"id":"A","text":"先问在纠结什么，再看这回能帮到哪一步。","clue":"先问犹豫点再定帮到哪","scoreMap":{"D5":0},"insufficient":false},{"id":"B","text":"回一段消息把几个选项都聊一遍，留着继续说。","clue":"聊遍选项并留着继续说","scoreMap":{"D5":-2},"insufficient":false},{"id":"C","text":"这种情形我拿不准（不计分）。","clue":"这类情形暂时拿不准","scoreMap":{},"insufficient":true},{"id":"D","text":"说我现在能聊十分钟，最后请对方自己定。","clue":"说清能聊十分钟","scoreMap":{"D5":2},"insufficient":false,"aux":{"D4":-1}}]},{"id":"Q06","scene":"新活动","sceneId":"friend","primary":"D6","stem":"朋友约你去看一个感兴趣的新活动，你倾向怎么参加？","options":[{"id":"A","text":"选一个能连续参加的场次，给自己留好时间。","clue":"为连续参加留好时间","scoreMap":{"D6":2},"insufficient":false},{"id":"B","text":"把现场没玩过的项目轮着试上一遍。","clue":"轮着试没玩过的项目","scoreMap":{"D6":-2},"insufficient":false},{"id":"C","text":"挑一个最顺手的环节，约下次还来练它。","clue":"下次接着练同个环节","scoreMap":{"D6":1},"insufficient":false},{"id":"D","text":"留出半场给没见过的玩法，看到再选。","clue":"留半场给新鲜玩法","scoreMap":{"D6":-1},"insufficient":false}]},{"id":"Q07","scene":"第一次约会","sceneId":"partner","primary":"D1","stem":"第一次约会时，如果出现一段空当，你多半怎么开话题？","options":[{"id":"A","text":"说说刚路过的那家店，跟着眼前的话接下去。","clue":"从路过的店打开话题","scoreMap":{"D1":-1},"insufficient":false},{"id":"B","text":"问对方最近有哪件事改变了原来的想法。","clue":"问哪件事让人改了想法","scoreMap":{"D1":2},"insufficient":false,"aux":{"D4":1}},{"id":"C","text":"拿刚遇到的小插曲开个玩笑，再随口聊两句。","clue":"拿小插曲开个玩笑","scoreMap":{"D1":-2},"insufficient":false},{"id":"D","text":"问这一周过得怎么样，挑一件事继续聊。","clue":"从近况挑一件继续聊","scoreMap":{"D1":1},"insufficient":false}]},{"id":"Q08","scene":"轮到你倾诉","sceneId":"friend","primary":"D2","stem":"有人找你聊了很久自己的烦心事。下次你也提起一件不太顺心的事，对方通常会怎么接？","options":[{"id":"A","text":"停下来听我说，也会追问后来的情况。","clue":"对方也会停下来听我说","scoreMap":{"D2":0},"insufficient":false,"feedback":{"loop":"K1","direction":"mutual"}},{"id":"B","text":"听我讲完，接着分享自己的类似经历。","clue":"听完再分享自己的经历","scoreMap":{"D2":0},"insufficient":false,"feedback":{"loop":"K1","direction":"mixed"}},{"id":"C","text":"简单安慰几句，又聊回自己的事情。","clue":"安慰几句又聊回自己","scoreMap":{"D2":0},"insufficient":false,"feedback":{"loop":"K1","direction":"oneway"}},{"id":"D","text":"这样的情况不多，我暂时拿不准。","clue":"这类情况暂时拿不准","scoreMap":{"D2":0},"insufficient":false,"feedback":{"loop":"K1","direction":"unknown"}}]},{"id":"Q09","scene":"又一次邀约","sceneId":"friend","primary":"D3","stem":"朋友又邀你参加同一个小组，你更常做什么？","options":[{"id":"A","text":"问问要不要多约一次，把想来的人凑到一起。","clue":"把想来的人凑到一起","scoreMap":{"D3":-1},"insufficient":false},{"id":"B","text":"按大家约好的时间来，有空就搭一把手。","clue":"按约定到场搭把手","scoreMap":{"D3":1},"insufficient":false},{"id":"C","text":"主动串起还没搭过话的人，约着一起参加。","clue":"串起没搭过话的人","scoreMap":{"D3":-2},"insufficient":false},{"id":"D","text":"认领一项每次都有人要做的事，照常带上。","clue":"认领每次都要做的事","scoreMap":{"D3":2},"insufficient":false}]},{"id":"Q10","scene":"两人的不同想法","sceneId":"partner","primary":"D4","stem":"你和对象对周末安排有不同想法，你多半先说什么？","options":[{"id":"A","text":"把我更想去哪儿和原因直接说出来。","clue":"直接说更想去哪和原因","scoreMap":{"D4":-2},"insufficient":false},{"id":"B","text":"问对方刚才提的地方，最看重的是哪一处。","clue":"追问对方在意的一处","scoreMap":{"D4":1},"insufficient":false},{"id":"C","text":"指出我们在意的时段不同，再请对方补充。","clue":"指出彼此在意的时段","scoreMap":{"D4":2},"insufficient":false,"aux":{"D5":1}},{"id":"D","text":"先用一句话说我倾向哪个安排。","clue":"先说我倾向哪个安排","scoreMap":{"D4":-1},"insufficient":false}]},{"id":"Q11","scene":"交换近况","sceneId":"friend","primary":"D5","stem":"老朋友聚在一起交换近况，你会把自己的事说到哪？","options":[{"id":"A","text":"顺着话题说一件近况，有人接话就再讲些。","clue":"说一件近况再随话延伸","scoreMap":{"D5":-1},"insufficient":false},{"id":"B","text":"先讲近来很在意的事，也让朋友随时问。","clue":"先讲近来在意的事","scoreMap":{"D5":-2},"insufficient":false},{"id":"C","text":"讲安排到哪儿了，暂时想留给自己的细节先略过。","clue":"略过想留给自己的细节","scoreMap":{"D5":2},"insufficient":false},{"id":"D","text":"挑一件适合当下说的，另外约熟人再聊细节。","clue":"细节另外约熟人再聊","scoreMap":{"D5":1},"insufficient":false}]},{"id":"Q12","scene":"两人的空闲","sceneId":"partner","primary":"D6","stem":"和对象都有一点固定空闲时，你们总会怎么安排两人的活动？","options":[{"id":"A","text":"把一次玩得顺的活动留到下周接着做。","clue":"下周接着做同项活动","scoreMap":{"D6":1},"insufficient":false},{"id":"B","text":"从两人都没去过的地方挑一个去看看。","clue":"挑没一起去过的地方","scoreMap":{"D6":-1},"insufficient":false},{"id":"C","text":"做一张新活动清单，每次见面换一种。","clue":"每次见面换一种活动","scoreMap":{"D6":-2},"insufficient":false},{"id":"D","text":"固定做一件两人想练熟的事，分几次慢慢来。","clue":"固定一件事分次练熟","scoreMap":{"D6":2},"insufficient":false,"aux":{"D3":1}}]},{"id":"Q13","scene":"朋友求助","sceneId":"friend","primary":"D1","stem":"朋友请你帮忙做一件不熟的事，你开场通常会说什么？","options":[{"id":"A","text":"提个我也曾手忙脚乱的小插曲，让开头松一点。","clue":"讲一个手忙脚乱的插曲","scoreMap":{"D1":-1},"insufficient":false},{"id":"B","text":"请对方从头讲起，听听这件事为什么让人在意。","clue":"请朋友从头说为什么在意","scoreMap":{"D1":2},"insufficient":false,"aux":{"D2":-1}},{"id":"C","text":"请对方说一处最不好开口的地方，从那里聊。","clue":"从最难开口的一处聊","scoreMap":{"D1":1},"insufficient":false},{"id":"D","text":"先随口聊聊今天的小事，再回到这件事上。","clue":"从当天小事聊回求助","scoreMap":{"D1":-2},"insufficient":false}]},{"id":"Q14","scene":"低落的时候","sceneId":"partner","primary":"D2","stem":"对象说今天心情有点低落，你通常先怎么回应？","options":[{"id":"A","text":"提一件今晚可以先做的小事，看能不能缓一点。","clue":"提今晚可先做的小事","scoreMap":{"D2":1},"insufficient":false},{"id":"B","text":"先问愿不愿意聊，愿意就听一会儿。","clue":"先问愿不愿意聊","scoreMap":{"D2":-1},"insufficient":false,"aux":{"D5":1}},{"id":"C","text":"一起捋捋哪里卡住了，挑一件能动的事试试。","clue":"梳理卡点后挑一件试","scoreMap":{"D2":2},"insufficient":false},{"id":"D","text":"先陪着坐一会儿，等想说的时候再听。","clue":"先陪坐等想开口","scoreMap":{"D2":-2},"insufficient":false}]},{"id":"Q15","scene":"项目过半","sceneId":"work","primary":"D3","stem":"项目推进到一半，你多半会先做什么？","options":[{"id":"A","text":"整理手上的资料，发一份方便大家继续用的版本。","clue":"整理资料供同事接着用","scoreMap":{"D3":1},"insufficient":false},{"id":"B","text":"对照约好的时间，把自己认领的部分交齐。","clue":"按约交齐认领的部分","scoreMap":{"D3":2},"insufficient":false,"aux":{"D6":1}},{"id":"C","text":"约相关同事碰个头，让两个环节直接对上。","clue":"约相关同事对齐环节","scoreMap":{"D3":-1},"insufficient":false},{"id":"D","text":"逐一联络进度卡住的人，牵几个环节一起处理。","clue":"连起几个卡住的环节","scoreMap":{"D3":-2},"insufficient":false}]},{"id":"Q16","scene":"朋友聊电影","sceneId":"friend","primary":"D4","stem":"和朋友聊一部刚看完的片子，你更常先说哪一句？","options":[{"id":"A","text":"直接说我喜欢还是不喜欢，再补一句理由。","clue":"直接说喜不喜欢这部片","scoreMap":{"D4":-2},"insufficient":false},{"id":"B","text":"先讲我会不会推荐，等有人接话再展开。","clue":"先讲会不会推荐","scoreMap":{"D4":-1},"insufficient":false},{"id":"C","text":"说出一个容易漏掉的细节，问朋友有没有留意。","clue":"提起容易漏掉的细节","scoreMap":{"D4":1},"insufficient":false},{"id":"D","text":"顺着朋友提过的两个片段，说说它们怎么呼应。","clue":"把两个片段放在一起看","scoreMap":{"D4":2},"insufficient":false}]},{"id":"Q17","scene":"请你多帮一手","sceneId":"work","primary":"D5","stem":"同事这周几次问你能不能多帮一手，你通常怎么回？","options":[{"id":"A","text":"回说有卡住的地方发过来，我空下来就看。","clue":"消息发来有空就看","scoreMap":{"D5":-1},"insufficient":false},{"id":"B","text":"说清我这周能给哪段时间，哪部分请对方接着做。","clue":"说清可帮时段和范围","scoreMap":{"D5":2},"insufficient":false},{"id":"C","text":"说我可以看一遍，之后请对方按自己的安排推进。","clue":"只看一遍请同事接着做","scoreMap":{"D5":1},"insufficient":false,"aux":{"D4":-1}},{"id":"D","text":"先约个时间把几处卡点过一下，有后续再一起看。","clue":"约好一起看卡点及后续","scoreMap":{"D5":-2},"insufficient":false}]},{"id":"Q18","scene":"下一次活动","sceneId":"friend","primary":"D6","stem":"你和朋友试过一次挺有趣的新活动。过了一阵，你没有再提下一次，后来通常会怎样？","options":[{"id":"A","text":"有人主动发来新活动，问我要不要一起。","clue":"有人主动发来新活动","scoreMap":{"D6":0},"insufficient":false,"feedback":{"loop":"K2","direction":"mutual"}},{"id":"B","text":"有人提起上次很好玩，大家一起商量下一次。","clue":"大家一起商量下一次","scoreMap":{"D6":0},"insufficient":false,"feedback":{"loop":"K2","direction":"mixed"}},{"id":"C","text":"大家都说还想去，最后又等我安排。","clue":"最后又等我来安排","scoreMap":{"D6":0},"insufficient":false,"feedback":{"loop":"K2","direction":"oneway"}},{"id":"D","text":"没有类似经历，暂时说不准。","clue":"这类情况暂时拿不准","scoreMap":{"D6":0},"insufficient":false,"feedback":{"loop":"K2","direction":"unknown"}}]},{"id":"Q19","scene":"一起去聚会","sceneId":"partner","primary":"D1","stem":"和对象一起去聚会，哪一段你通常最愿意接着聊？","options":[{"id":"A","text":"散场后一起走，聊聊这一周里最在意的事。","clue":"散场后说这周在意的事","scoreMap":{"D1":2},"insufficient":false},{"id":"B","text":"饭桌上碰到都关心的话题，两人多交换几句想法。","clue":"聊两人都在意的话题","scoreMap":{"D1":1},"insufficient":false},{"id":"C","text":"等菜的时候说说刚发生的小事，来回接两句。","clue":"说两句刚发生的小事","scoreMap":{"D1":-1},"insufficient":false},{"id":"D","text":"大家互相说笑，桌上你一句我一句的时候。","clue":"大家围桌互相说笑","scoreMap":{"D1":-2},"insufficient":false}]},{"id":"Q20","scene":"朋友的决定","sceneId":"friend","primary":"D2","stem":"朋友说正犹豫要不要改计划，你通常先怎么回应？","options":[{"id":"A","text":"说一种我想到的做法，再请对方比一比。","clue":"说一种可比较的做法","scoreMap":{"D2":1},"insufficient":false},{"id":"B","text":"这种情形我拿不准（不计分）。","clue":"这类情形暂时拿不准","scoreMap":{},"insufficient":true},{"id":"C","text":"先问原来的计划哪里舍不得，听对方说完。","clue":"先听原计划哪里舍不得","scoreMap":{"D2":-2},"insufficient":false,"aux":{"D1":1}},{"id":"D","text":"把两条路的利弊摊开，给出我会先试的方案。","clue":"把利弊摊开给一个方案","scoreMap":{"D2":2},"insufficient":false}]},{"id":"Q21","scene":"公司活动","sceneId":"work","primary":"D3","stem":"公司要办活动，你总会认领哪一块？","options":[{"id":"A","text":"联系各组的人，把能到的时间对齐。","clue":"联系各组对齐时间","scoreMap":{"D3":-2},"insufficient":false},{"id":"B","text":"提前排好自己负责的流程，并查齐用得到的物料。","clue":"备齐负责环节的物料","scoreMap":{"D3":2},"insufficient":false},{"id":"C","text":"带着新来的同事走一圈，把几组人介绍给彼此。","clue":"介绍几组人互相认识","scoreMap":{"D3":-1},"insufficient":false},{"id":"D","text":"认领一个固定环节，到当天按约把它做完。","clue":"按约把固定环节做完","scoreMap":{"D3":1},"insufficient":false,"aux":{"D6":1}}]},{"id":"Q22","scene":"和朋友吃饭","sceneId":"friend","primary":"D4","stem":"朋友带你认识一桌人，聊到一件大家看法不同的小事，你多半怎么接？","options":[{"id":"A","text":"补一句刚才一带而过的细节，请说话的人讲完。","clue":"追问一带而过的细节","scoreMap":{"D4":1},"insufficient":false,"aux":{"D2":-1}},{"id":"B","text":"说出桌上两边各在意什么，再请大家补充。","clue":"说出两边在意的地方","scoreMap":{"D4":2},"insufficient":false},{"id":"C","text":"直接说我支持哪种看法，并给一句理由。","clue":"直接说支持哪边和原因","scoreMap":{"D4":-2},"insufficient":false},{"id":"D","text":"简短地说我更倾向哪边，再把话递回去。","clue":"简短说我更倾向哪边","scoreMap":{"D4":-1},"insufficient":false}]},{"id":"Q23","scene":"消息节奏","sceneId":"partner","primary":"D5","stem":"和对象聊到一半、各自还有别的事，你们总会怎么安排？","options":[{"id":"A","text":"说我先去忙，约一个两人都能继续聊的时段。","clue":"约好两人能继续聊的时段","scoreMap":{"D5":2},"insufficient":false},{"id":"B","text":"这边有空就接着回，把想到的日常随手发过去。","clue":"有空随手继续回消息","scoreMap":{"D5":-2},"insufficient":false},{"id":"C","text":"说我得先停一会儿，晚点有空再接着说。","clue":"先停一会儿晚点再说","scoreMap":{"D5":1},"insufficient":false},{"id":"D","text":"挑几件想说的发过去，让对方有空就接上。","clue":"发几件小事等对方接上","scoreMap":{"D5":-1},"insufficient":false,"aux":{"D1":-1}}]},{"id":"Q24","scene":"朋友的活动群","sceneId":"friend","primary":"D6","stem":"朋友拉你进一个长期的活动群，你总会怎么报名？","options":[{"id":"A","text":"挑一项喜欢的活动，之后固定去那几场。","clue":"固定参加喜欢的活动","scoreMap":{"D6":2},"insufficient":false},{"id":"B","text":"连着报两场相近的活动，看看能不能继续练。","clue":"连报两场相近活动","scoreMap":{"D6":1},"insufficient":false},{"id":"C","text":"通常跟朋友去一场，过后想试别的再报名。","clue":"跟朋友先试一场","scoreMap":{"D6":-1},"insufficient":false},{"id":"D","text":"常选大家推出的新活动，尽量换着参加。","clue":"尽量换着报新活动","scoreMap":{"D6":-2},"insufficient":false}]},{"id":"Q25","scene":"午休遇见同事","sceneId":"work","primary":"D1","stem":"午休时遇到一个平时少说话的同事，你通常怎样开口？","options":[{"id":"A","text":"提一句午饭或天气，跟着眼前的事聊两句。","clue":"提一句午饭就近开聊","scoreMap":{"D1":-1},"insufficient":false},{"id":"B","text":"说说刚遇到的好笑小事，让气氛松一点。","clue":"说件好笑小事热场","scoreMap":{"D1":-2},"insufficient":false},{"id":"C","text":"问最近有没有做了之后改了看法的事。","clue":"问最近哪件事改了看法","scoreMap":{"D1":1},"insufficient":false},{"id":"D","text":"从对方以前提过的一件事问起，听听后来怎样。","clue":"问起上次那件事的后来","scoreMap":{"D1":2},"insufficient":false}]},{"id":"Q26","scene":"对象来商量","sceneId":"partner","primary":"D2","stem":"对象说一件事没按预期走，你更常先说什么？","options":[{"id":"A","text":"问这件事哪一段最难受，等说完整再往下聊。","clue":"先听最难受的是哪段","scoreMap":{"D2":-2},"insufficient":false,"aux":{"D1":1}},{"id":"B","text":"说说我想到的一个办法，看看对方要不要试。","clue":"提一个可试的办法","scoreMap":{"D2":1},"insufficient":false},{"id":"C","text":"先回应今天听起来挺累，再问还想不想说几句。","clue":"回应听起来挺累","scoreMap":{"D2":-1},"insufficient":false},{"id":"D","text":"把能补救的几步顺一遍，找件现在就能做的。","clue":"顺出现在能补救的事","scoreMap":{"D2":2},"insufficient":false}]},{"id":"Q27","scene":"你抽不开身时","sceneId":"work","primary":"D3","stem":"连续几次合作，你都把自己那份按时做完了。后来有一次你确实抽不开身，大家通常会？","options":[{"id":"A","text":"问清我还能做哪部分，再一起调整。","clue":"问清我还能做哪部分","scoreMap":{"D3":0},"insufficient":false,"feedback":{"loop":"K3","direction":"mixed"}},{"id":"B","text":"主动重新分配任务，让事情接着往前走。","clue":"主动重新分配任务","scoreMap":{"D3":0},"insufficient":false,"feedback":{"loop":"K3","direction":"mutual"}},{"id":"C","text":"事情先放着，等我回来继续处理。","clue":"事情先放着等我回来","scoreMap":{"D3":0},"insufficient":false,"feedback":{"loop":"K3","direction":"oneway"}},{"id":"D","text":"没遇到过，暂时拿不准。","clue":"这类情况暂时拿不准","scoreMap":{"D3":0},"insufficient":false,"feedback":{"loop":"K3","direction":"unknown"}}]},{"id":"Q28","scene":"朋友争论","sceneId":"friend","primary":"D4","stem":"朋友聚在一起聊一个各有看法的话题，你多半先怎么说？","options":[{"id":"A","text":"把我最赞成的看法讲出来，顺便说一句缘由。","clue":"先讲赞成的看法和缘由","scoreMap":{"D4":-2},"insufficient":false},{"id":"B","text":"指出有一处细节两边说法不同，请大家再说说。","clue":"指出两边说法不同的细节","scoreMap":{"D4":2},"insufficient":false,"aux":{"D1":1}},{"id":"C","text":"听完几个人的话，再补一个还没谈到的角度。","clue":"补上还没谈到的角度","scoreMap":{"D4":1},"insufficient":false},{"id":"D","text":"说一句我偏向哪里，给后面的人留话头。","clue":"简短说我偏向哪里","scoreMap":{"D4":-1},"insufficient":false}]},{"id":"Q29","scene":"晚间消息","sceneId":"partner","primary":"D5","stem":"对象晚上发消息想多聊会儿，可你手头也有安排，你通常怎么回？","options":[{"id":"A","text":"先聊一会儿，结束前说我接下来要去忙。","clue":"聊一会再说明有安排","scoreMap":{"D5":1},"insufficient":false},{"id":"B","text":"把能聊到几点说在前面，剩下的约到明天。","clue":"提前说能聊到几点","scoreMap":{"D5":2},"insufficient":false},{"id":"C","text":"说先慢慢发来，我手头空了就继续回。","clue":"手头有空就继续回","scoreMap":{"D5":-2},"insufficient":false},{"id":"D","text":"把原来的安排稍微挪一下，留一段时间完整聊。","clue":"挪一点时间完整聊","scoreMap":{"D5":-1},"insufficient":false}]},{"id":"Q30","scene":"老面孔再约","sceneId":"friend","primary":"D6","stem":"朋友想再约你和上回那几个人见面，你总会提议什么？","options":[{"id":"A","text":"选一个大家没试过的活动，下次一起去。","clue":"约个大家没试过的活动","scoreMap":{"D6":-2},"insufficient":false},{"id":"B","text":"接着做上次没做完的活动，再加一点变化。","clue":"接着做上次活动加点变化","scoreMap":{"D6":1},"insufficient":false},{"id":"C","text":"把上次都喜欢的活动固定下来，隔段时间再约。","clue":"把喜欢的活动固定下来","scoreMap":{"D6":2},"insufficient":false,"aux":{"D3":1}},{"id":"D","text":"约去熟悉的地方，现场挑一个没试过的项目。","clue":"去熟地方试一个新项目","scoreMap":{"D6":-1},"insufficient":false}]},{"id":"Q31","scene":"你安静几天后","sceneId":"friend","primary":"D1","stem":"平时挺热闹的一个群，最近你几天没有主动说话。再点进去时，更常看到什么？","options":[{"id":"A","text":"群里有新话题，看到感兴趣的我就接两句。","clue":"群里照常有新话题","scoreMap":{"D1":0},"insufficient":false,"feedback":{"loop":"K4","direction":"mixed"}},{"id":"B","text":"大家照常聊，也有人特意问起我。","clue":"有人特意问起我","scoreMap":{"D1":0},"insufficient":false,"feedback":{"loop":"K4","direction":"mutual"}},{"id":"C","text":"群里安静了不少，等我出现又开始热闹。","clue":"等我出现才热闹起来","scoreMap":{"D1":0},"insufficient":false,"feedback":{"loop":"K4","direction":"oneway"}},{"id":"D","text":"很少有这样的群，暂时说不准。","clue":"这类情况暂时拿不准","scoreMap":{"D1":0},"insufficient":false,"feedback":{"loop":"K4","direction":"unknown"}}]},{"id":"Q32","scene":"两边朋友一起出行","sceneId":"partner","primary":"D3","stem":"你和对象准备邀请两边的朋友一起出去玩，其中几个人还没见过面。你通常会先做什么？","options":[{"id":"A","text":"按商量好的分工查路线，把车次和备选都记好。","clue":"按分工查好路线和备选","scoreMap":{"D3":2},"insufficient":false},{"id":"B","text":"主动凑齐可用的时间，问对方和同行的人能否一起。","clue":"主动凑齐大家可用时间","scoreMap":{"D3":-2},"insufficient":false},{"id":"C","text":"主动作个介绍，让还没见过的同行者先聊上。","clue":"介绍还没见过的同行者","scoreMap":{"D3":-1},"insufficient":false},{"id":"D","text":"把两人约定要带的东西备好，有变化及时说。","clue":"备齐约定要带的东西","scoreMap":{"D3":1},"insufficient":false}]},{"id":"Q33","scene":"同事忙不过来","sceneId":"work","primary":"D2","stem":"公司活动上，一位同事说手头几件事赶到一起，你多半先怎么回？","options":[{"id":"A","text":"请对方讲讲最怕哪件事耽误，我先听清楚。","clue":"先听最担心耽误哪件事","scoreMap":{"D2":-1},"insufficient":false},{"id":"B","text":"问现有哪些任务，帮忙排一个能照着做的顺序。","clue":"把任务排成能做的顺序","scoreMap":{"D2":1},"insufficient":false},{"id":"C","text":"指出一项眼下最紧的工作，给个立刻能试的做法。","clue":"给最紧的工作一个做法","scoreMap":{"D2":2},"insufficient":false,"aux":{"D4":-1}},{"id":"D","text":"先说几件事撞在一起确实难顶，听听想从哪里讲。","clue":"先说几件事撞在一起难顶","scoreMap":{"D2":-2},"insufficient":false}]},{"id":"Q34","scene":"一起选照片","sceneId":"partner","primary":"D4","stem":"和对象一起挑旅行照片，你更常先说什么？","options":[{"id":"A","text":"指出两张照片里光线或表情的小差别。","clue":"指出两张照片的小差别","scoreMap":{"D4":2},"insufficient":false},{"id":"B","text":"先说我比较喜欢哪一张，再问对方倾向哪张。","clue":"先说我比较喜欢哪张","scoreMap":{"D4":-1},"insufficient":false},{"id":"C","text":"直接选一张，说这张最符合我想留的画面。","clue":"直接选一张讲明理由","scoreMap":{"D4":-2},"insufficient":false},{"id":"D","text":"提起对方刚说的那一点，在另一张里找给对方看。","clue":"在另一张找刚提到的细节","scoreMap":{"D4":1},"insufficient":false}]},{"id":"Q35","scene":"留白之后","sceneId":"partner","primary":"D5","stem":"你和亲近的人说「这两天有点忙，过几天再聊」。后来更常发生什么？","options":[{"id":"A","text":"过几天，对方会主动问我忙完了没有。","clue":"对方主动问忙完了没有","scoreMap":{"D5":0},"insufficient":false,"feedback":{"loop":"K5","direction":"mutual"}},{"id":"B","text":"都按原来的节奏生活，下次自然接上。","clue":"按原节奏下次自然接上","scoreMap":{"D5":0},"insufficient":false,"feedback":{"loop":"K5","direction":"mixed"}},{"id":"C","text":"对方很少再主动找我，通常得我先联系。","clue":"通常得我先联系","scoreMap":{"D5":0},"insufficient":false,"feedback":{"loop":"K5","direction":"oneway"}},{"id":"D","text":"类似的情况不多，拿不准。","clue":"这类情况暂时拿不准","scoreMap":{"D5":0},"insufficient":false,"feedback":{"loop":"K5","direction":"unknown"}}]},{"id":"Q36","scene":"长期合作","sceneId":"work","primary":"D6","stem":"和同事长期合作同一件事，你总会回到哪种节奏？","options":[{"id":"A","text":"沿同一个目标走，隔段时间加一种新做法。","clue":"沿同个目标穿插新做法","scoreMap":{"D6":-1},"insufficient":false},{"id":"B","text":"换着试几套方法，每次复盘再挑下一套。","clue":"换着试方法再复盘","scoreMap":{"D6":-2},"insufficient":false},{"id":"C","text":"把已经顺手的一套做法保留下来，逐步做扎实。","clue":"把顺手的办法逐步做实","scoreMap":{"D6":2},"insufficient":false},{"id":"D","text":"这种情形我拿不准（不计分）。","clue":"这类情形暂时拿不准","scoreMap":{},"insufficient":true}]},{"id":"Q37","scene":"忙了一周","sceneId":"friend","primary":"D1","stem":"忙了一周，朋友约你晚饭，你更常从什么聊起？","options":[{"id":"A","text":"拿这周遇到的好笑事开场，大家轮着接几句。","clue":"从这周好笑的事聊起","scoreMap":{"D1":-2},"insufficient":false},{"id":"B","text":"从菜单或街上的新店说起，先聊点眼前的。","clue":"从菜单或街上的店聊起","scoreMap":{"D1":-1},"insufficient":false},{"id":"C","text":"问朋友这周过得怎样，挑其中一件多聊两句。","clue":"从朋友这周一件事聊起","scoreMap":{"D1":1},"insufficient":false},{"id":"D","text":"找时间把彼此这周最放在心上的事聊一聊。","clue":"聊彼此这周放在心上的事","scoreMap":{"D1":2},"insufficient":false}]},{"id":"Q38","scene":"一起动手","sceneId":"partner","primary":"D2","stem":"和对象一起做件小事，对方失手后有点懊恼，你先怎么回应？","options":[{"id":"A","text":"说重来一遍挺费劲，等缓过来再问要不要帮。","clue":"先回应重来挺费劲","scoreMap":{"D2":-2},"insufficient":false},{"id":"B","text":"一起把步骤捋一遍，找出可以马上重做的那步。","clue":"找出能马上重做的一步","scoreMap":{"D2":2},"insufficient":false},{"id":"C","text":"请对方先歇一歇，有想说的我听着。","clue":"先歇一歇有话就听","scoreMap":{"D2":-1},"insufficient":false},{"id":"D","text":"指出我看到的一个卡点，问要不要换个做法。","clue":"指出卡点问要不要换做法","scoreMap":{"D2":1},"insufficient":false}]},{"id":"Q39","scene":"新任务开始","sceneId":"work","primary":"D3","stem":"同事们接到一个还没分工的新任务，你更常怎么加入？","options":[{"id":"A","text":"待分工定下来，认领一项并跟进到交付。","clue":"认领一项跟进到交付","scoreMap":{"D3":2},"insufficient":false,"aux":{"D6":1}},{"id":"B","text":"把能互相补上的同事介绍给彼此，方便商量。","clue":"介绍能互相补上的同事","scoreMap":{"D3":-1},"insufficient":false},{"id":"C","text":"问目前缺哪一手，接下适合我的一小块。","clue":"找一小块接下来做","scoreMap":{"D3":1},"insufficient":false},{"id":"D","text":"把相关同事约到一起，先对齐各自能做什么。","clue":"约相关同事对齐能做什么","scoreMap":{"D3":-2},"insufficient":false}]},{"id":"Q40","scene":"问过你之后","sceneId":"friend","primary":"D4","stem":"朋友来问一个拿不定主意的问题，你认真说了自己的看法。下一次他再找你时，通常会？","options":[{"id":"A","text":"带着新的想法来，想听听我的意见。","clue":"带着新想法来听意见","scoreMap":{"D4":0},"insufficient":false,"feedback":{"loop":"K6","direction":"mixed"}},{"id":"B","text":"告诉我上次怎么选的，也说说自己的判断。","clue":"也说说自己的判断","scoreMap":{"D4":0},"insufficient":false,"feedback":{"loop":"K6","direction":"mutual"}},{"id":"C","text":"直接把几个选项发来，让我替他选一个。","clue":"让我替他选一个","scoreMap":{"D4":0},"insufficient":false,"feedback":{"loop":"K6","direction":"oneway"}},{"id":"D","text":"很少有人这样问我，暂时拿不准。","clue":"这类情况暂时拿不准","scoreMap":{"D4":0},"insufficient":false,"feedback":{"loop":"K6","direction":"unknown"}}]}],"results":[{"id":"K1","title":"把话聊透才安心","short":"深谈回路","code":"谈","keywords":["慢慢聊","先听完","把话说完"],"oneLine":"你很容易让一次普通的聊天，变成一场原本没打算说出口的谈心。","profile":{"primary":{"dim":"D1","pole":"right"},"secondary":{"dim":"D2","pole":"left"}},"sections":{"signal":"你总走的第一步，是把一次聊天慢慢展开。比起把场子炒热，你更愿意找一个谈得来的人：别人开口时，你习惯先听完，再回应他的感受，不急着把话题带到结论上。饭后再走一段路，散场后多坐一会儿，一句「还好」就这样被聊成了实话。","attract":"对方怎样接，决定这个循环往哪边转。有人会把你说过的话带回下一次见面，过几天问你后来怎么选；也有人习惯了把心事交给你，却很少问起你的近况。前一种让深谈有来有往，后一种让你慢慢成为固定倾听者。","scenes":{"friend":"朋友之间，这个循环常在一顿不赶时间的饭、散场后多走的一段路里重演：你先把近况说完，或者先听对方说完，话接着上次没说完的地方继续。","work":"同事之间，它常出现在散会后单独聊的几句里：你先听完对方的顾虑，再说自己的判断，卡住的地方反而更容易说清楚。","partner":"和亲近的人之间，它常在一个安静的晚上重演：各自在意的事慢慢说，不急着确认什么，聊得完整比聊得热闹更留下印象。"},"boundary":"深谈容易变成一方一直在听，也容易把一次聊天拖到太晚。你可以先约定时间和情绪余量，也说清自己今晚愿意聊到哪一步，别让每次都聊到筋疲力尽：「我今晚能聊二十分钟，剩下的我们改天再说。」","feedback":["当你也有心事的时候，谁愿意听你慢慢说完？"],"tension":"你的优势是愿意把一件复杂的事慢慢聊透，对方会觉得被认真对待。可能的取舍是：愿意深聊的人不一定随时有空，时间和情绪余量都需要提前说清；如果对方只想要一个快速答案，这段聊天会显得太长。"},"share":"我喜欢把一句「还好」，聊到终于可以说实话。","illustration":"k1_talk","titleBreak":4,"honor":"心事中转站","contrast":"本来只是问了一句「最近怎么样」，回过神来，两个人已经多走了三条街。","quote":"我喜欢把一句「还好」，聊到终于可以说实话。","discuss":"有没有一个人，每次和他聊天都会忘记时间？","loopBranch":{"mutual":"从你的答卷看，这段循环多半是双向的：你听对方说完，对方也愿意停下来听你说。深谈因此越聊越深，而不是一个人单方面倾诉。","mixed":"从你的答卷看，对方听完之后常接着分享自己的经历——有来有往，两个人的故事轮着讲。也可以顺着对方的经历，继续交换彼此的故事。","oneway":"从你的答卷看，你更容易成为固定倾听者：对方聊完自己的事，却很少问你过得怎么样。这正是这个循环最值得留意的地方——当你也有心事时，谁愿意听你慢慢说完？","unknown":"你还没拿准对方会怎样接你的心事。下次你也提起一件不顺心的事时，留意对方是停下来听，还是很快聊回自己——那一刻就是循环的答案。"}},{"id":"K2","title":"爱把下一站发进群的人","short":"同行回路","code":"行","keywords":["新尝试","先约上","边做边调"],"oneLine":"嘴上说着去哪儿都行，等大家回过神来，你已经把三个有意思的地方发进群了。","profile":{"primary":{"dim":"D6","pole":"left"},"secondary":{"dim":"D3","pole":"left"}},"sections":{"signal":"你总走的第一步，是把「想试试」变成一次具体的邀约。有朋友发来一个没去过的活动，你可能先问还有没有位置，顺手把时间发给感兴趣的人。熟悉的行程里也会留出几个可随时改动的地方，走到现场再一起选。","attract":"对方怎样接，决定这个循环往哪边转。有人会接下你转来的活动链接，隔天查好路线，下一次自己找个新去处；也有人每次都说想去，最后等你把时间地点全部定好。前一种是轮流发起，后一种让你慢慢成为默认组织者。","scenes":{"friend":"朋友之间，这个循环常从一次没试过的活动开始：报一个都没去过的课程，或者换一条没走过的路线。一起去过的新地方，会成为下次见面的理由。","work":"同事之间，它常在试一个新做法或新工具时重演：先小范围试一次，边用边改，你负责把想法落到一次真实的尝试上。","partner":"和亲近的人之间，它常在没去过的地方重演：新鲜的路线让两个人都有话可说，也更容易看出对方怎么应对陌生情况。"},"boundary":"你总爱找下一件有意思的事。只是新点子接连出现时，上一次大家还没玩够的活动，可能就被新的安排挤到了后面。偶尔问一句「上次那个还想继续吗」，也能让一段同行多一点下文。想自己去的时候也可以直说：「这次我想自己去，下次有新的再叫你。」","feedback":["如果这次你不安排，谁会主动把下一站发给你？"],"tension":"你的优势是愿意把一个想法变成一次真实的尝试，也爱招呼身边的人一起。可能的取舍是：一直追新的事，容易让已经熟起来的活动断掉；对方如果更想稳定地做一件事，你们的节奏会对不上。"},"share":"下一站没去过的地方，我总想找同行的人一起去。","illustration":"k2_explore","titleBreak":4,"honor":"爱找下一站的人","contrast":"嘴上说随便，身体已经在查路线——下一站，常常先从你这里开始。","quote":"下一站没去过的地方，我总想找同行的人一起去。","discuss":"你最近一次被拉去试新东西，是自愿的吗？","loopBranch":{"mutual":"从你的答卷看，这段同行多半是双向的：你发起一次，下一次也有人主动把新活动发给你。探索因此轮流发生，而不是永远由你组织。","mixed":"从你的答卷看，下一次不全靠你发起：有人会提起上次很好玩，大家一起商量。商量时你愿意接话，下一站就这样在来往里定下来。","oneway":"从你的答卷看，你更容易成为默认组织者：大家都说还想去，最后又等你安排。这正是这个循环最值得留意的地方——如果这次你不安排，谁会主动把下一站发给你？","unknown":"你还没拿准下一次会由谁发起。下次试完一个新活动后先不提下一次，看看谁会先开口——那一刻就是循环的答案。"}},{"id":"K3","title":"想把事情做完的人","short":"共事回路","code":"稳","keywords":["做完","按步骤来","有回音"],"oneLine":"大家最后都会想到你——因为你接手的部分，愿意给个下文。","profile":{"primary":{"dim":"D3","pole":"right"},"secondary":{"dim":"D6","pole":"right"}},"sections":{"signal":"一群人刚开始商量的时候，你未必是说话最多的那个。可到了事情真的要交的时候，大家很容易想到你。因为你接手的部分愿意给个下文：东西准备好了会说一声，发现哪里缺了，也会顺手补上。","attract":"对方怎样接，决定这个循环往哪边转。有人愿意拿出同样的认真和你一起做事，交接时带好自己的那份资料；也有人开始习惯等你收尾，把任务全部留到你这里。前一种让可靠互相成立，后一种让你慢慢成为默认负责人。","scenes":{"friend":"朋友之间，这个循环常在需要长期坚持的事里重演：一起报个班，或者互相提醒着把一件事做完。信任是从每次按时出现里攒出来的。","work":"同事之间，它常在流程清楚、分工明确的事上重演：你把资料和进度备好，别人不用反复来问，时间一长，大家知道哪一摊可以交给你。","partner":"和亲近的人之间，它常从一件具体的事开始重演：一起准备一次出行，或者把一个计划执行到底。事情做完了，关系也有了继续往下走的理由。"},"boundary":"可靠容易被当成什么都能接，也容易让你自己不好意思拒绝。别人把事都推过来时，你可以说明自己负责到哪一步，也把需要别人接手的部分讲清楚，别默默全收下：「这一块我可以负责到底，那一块得有人接手。」","feedback":["有一天你真的忙不过来，谁会接过你手里的事？"],"tension":"你的优势是愿意给回音，长期下来容易攒下信任。可能的取舍是：稳定的节奏容易被当成理所当然，累的时候也容易硬撑；如果你从不说明自己的限度，别人可能以为你永远有时间，也不需要帮忙。"},"share":"我愿意认真接手，但也值得有人替我兜一次底。","illustration":"k3_steady","titleBreak":5,"honor":"接手有回音的人","contrast":"不抢功、不催人，事情却总在你手里落地——久而久之，大家最后都会想到你。","quote":"我愿意认真接手，但也值得有人替我兜一次底。","discuss":"你有没有只是帮了一次忙，后来就成了固定负责人的经历？","loopBranch":{"mutual":"从你的答卷看，这段共事多半是双向的：你按时交付，对方在你抽不开身时也会主动重新分配。可靠因此是互相的，而不是单方面的兜底。","mixed":"从你的答卷看，你抽不开身时，大家会先问清你还能做哪部分，再一起调整——调整是商量着来的，不用你一个人兜底。","oneway":"从你的答卷看，你更容易成为最后收尾的人：你忙不过来时，事情先放着等你回来。这正是这个循环最值得留意的地方——有一天你真的忙不过来时，谁会主动接过你的那一份？","unknown":"你还没拿准自己抽不开身时大家会怎样。下次真的腾不出手时，留意谁会先接过你那一份——那一刻就是循环的答案。"}},{"id":"K4","title":"从一句闲话开始熟起来","short":"闲聊回路","code":"轻","keywords":["先开口","接个梗","聊得开"],"oneLine":"你先开口，熟络就这样一次次发生——你的关系，常常始于一句闲话。","profile":{"primary":{"dim":"D1","pole":"left"},"secondary":{"dim":"D5","pole":"left"}},"sections":{"signal":"你总走的第一步，是从一件小事把话打开，不用先想好要说什么。群里顺手接个梗，聚会里先开口让气氛松下来，别人紧张时先开个玩笑。日常和近况你愿意随口说，也愿意问对方；能随口聊上几句、彼此不设防，就已经够好了。","attract":"对方怎样接，决定这个循环往哪边转。有人会把一张好笑的照片发给你，下次见面把上次的话接起来，你不在时也会问起你；也有人习惯了等你热场，你一安静，场子就冷下来。前一种让熟络自己延续，后一种让气氛总要靠你维持。","scenes":{"friend":"朋友之间，这个循环常在一顿轻松的饭、群里随口接的几句话里重演：不用提前定好聊什么，见面的理由可以只是顺路。","work":"同事之间，它常在茶水间、午饭时重演：顺手帮对方接一句话，工作上的事带着一点玩笑说出来，往往更容易往下推进。","partner":"和亲近的人之间，它常从一件小事聊起重演：最近看到的、刚吃到的、路上遇到的。聊得没负担，本身就是下次再见的理由。"},"boundary":"随口的亲近容易被当成随时有空，也容易让你在不想说话的时候还接着聊。你可以说自己这会儿不方便，也可以说明白什么时候能聊，不必为了不扫兴而一直陪着：「这会儿我不太方便，晚点再聊几句。」","feedback":["当你不想活跃气氛时，谁还愿意陪你坐一会儿？"],"tension":"你的优势是愿意先开口聊小事，拘谨的人在你身边也容易自然一点。可能的取舍是：随口的亲近容易被当成可以随时打扰，热闹的场合也容易让人只记住你爱开玩笑；真到需要认真谈一件事的时候，对方未必会马上想到找你。"},"share":"我先开口，熟络就这样开始。","illustration":"k4_chat","titleBreak":5,"honor":"爱用闲话开场的人","contrast":"没什么正经话题，却常常聊到散场还不想走——你的关系，常常始于一句闲话。","quote":"我先开口，熟络就这样开始。","discuss":"你和最好的朋友，第一句话聊的是什么？","loopBranch":{"mutual":"从你的答卷看，这段闲聊多半是双向的：你安静几天，也有人特意问起你。气氛不是只靠你一个人维持，熟络因此能自己延续。","mixed":"从你的答卷看，你安静几天，群里照常有新话题；看到感兴趣的，你接两句。气氛不全靠你维持，熟络在来往里延续。","oneway":"从你的答卷看，气氛更容易靠你维持：你不在，群里就安静不少。这正是这个循环最值得留意的地方——当你不想活跃气氛时，谁还愿意陪你坐一会儿？","unknown":"你还没拿准自己安静下来时大家会怎样。下次几天不主动说话，再点进去看看——那一刻就是循环的答案。"}},{"id":"K5","title":"先把留白说清楚的人","short":"分寸回路","code":"度","keywords":["说清范围","留意细节","留出余地"],"oneLine":"你先把边界说清，留白之后对方怎样回来，决定这个循环往哪边转。","profile":{"primary":{"dim":"D5","pole":"right"},"secondary":{"dim":"D4","pole":"right"}},"sections":{"signal":"你总走的第一步，是把相处里的分寸说清楚。时间和精力怎么用、哪些事可以帮到哪一步，你会讲明白，不替对方做决定，也给对方留出自己决定的空间。你留意得到谁被冷落、哪句话被随口提过；说得不多，但常常说到点子上。","attract":"对方怎样接，决定这个循环往哪边转。有人珍惜这点余地，按你给的节奏靠近，说完也不催你表态，留白之后还会记得回来；也有人把留白读成不需要联系，慢慢就不再主动。前一种让空间成为信任，后一种让你总要先开口把关系接回来。","scenes":{"friend":"朋友之间，这个循环常在各自忙完一段再见面时重演：不用事无巨细地汇报，见面时把攒了一阵的话说完，反而更亲近。","work":"同事之间，它常在把分工和时限先讲清楚时重演：你把能帮的范围说明白，对方不必反复来确认，合作也不需要额外的人情。","partner":"和亲近的人之间，它常在按彼此都舒服的节奏靠近时重演：你说清自己需要多少独处的时间，对方也能按自己的步子来，不用靠猜测维持热度。"},"boundary":"留一点空间，也留一个能回来碰面的时间。你可以告诉对方眼下想把精力放在哪里，再说何时愿意继续聊。可以试着说：「我今晚想自己待一会儿，明早吃饭时我们接着聊。」","feedback":["在你主动留出空间以后，谁还会记得回来找你？"],"tension":"你的优势是把话说清楚：，相处不必靠猜。可能的取舍是：分寸说多了，容易显得有距离；你留意到的细节如果一直不说，对方可能根本不知道你在意。留白和靠近之间，需要你主动给一次明确的信号。"},"share":"我把留白说清楚，也把回来找你的时间说清楚。","illustration":"k5_measure","titleBreak":4,"honor":"自带舒适距离","contrast":"看着有点距离感，却总有人把心里话留给你——分寸感，有时候是最好的邀请函。","quote":"我把留白说清楚，也把回来找你的时间说清楚。","discuss":"你觉得留白和冷淡的界线在哪？","loopBranch":{"mutual":"从你的答卷看，这段留白多半是双向的：你说过几天再聊，对方过几天真的会主动问你忙完了没有。空间因此成为信任，而不是距离。","mixed":"从你的答卷看，你们按原来的节奏生活，下次自然接上。只是接上的那一下由谁先开口，还不固定——偶尔由你先约一次具体时间。","oneway":"从你的答卷看，留白之后对方容易低估你的联系需求：很少再主动找你，通常得你先联系。这正是这个循环最值得留意的地方——在你主动留出空间以后，谁还会记得回来找你？","unknown":"你还没拿准留白之后对方会怎样。下次说完「过几天再聊」，留意谁先回来敲门——那一刻就是循环的答案。"}},{"id":"K6","title":"常被问意见的人","short":"直言回路","code":"直","keywords":["给判断","说利弊","不绕弯"],"oneLine":"很多人拿不定主意时会想问问你，因为你通常愿意给出一个明确的判断，也说得清理由。","profile":{"primary":{"dim":"D2","pole":"right"},"secondary":{"dim":"D4","pole":"left"}},"sections":{"signal":"你总走的第一步，是给出一个明确的判断。遇到别人说事情卡住，你常先找出可以动的那一步；有人拿着草稿来问，你可能指出最影响理解的一段，并说清换个位置有什么好处。对方听到的是一份说得清理由的意见，可以照着试，也可以拿来比较。","attract":"对方怎样接，决定这个循环往哪边转。有人听完会把自己的判断也说出来，带着试验结果回来和你对照；也有人习惯了把决定交给你，下一次直接把几个选项发来等你选。前一种是交换判断，后一种让你慢慢承担起替别人做决定的责任。","scenes":{"friend":"朋友之间，这个循环常在你有明确看法时重演：对方来问，你就给判断和理由；对方还没准备好听的时候，先问一句他现在想不想听。","work":"同事之间，它常在需要拿主意的环节重演：你把选项和风险列清楚，理由也说在前面，别人能省下反复讨论的时间。","partner":"和亲近的人之间，它常在把喜欢什么、不喜欢什么直接说清楚时重演：不用暗示让对方猜，关系反而少走弯路。"},"boundary":"直接容易被当成替人做决定。你可以给判断，说完就停，把决定权还给对方，也别在对方只是想倾诉的时候硬给方案，先问一句对方想听什么：「这是我的判断，最后由你决定。」","feedback":["当你自己也拿不定主意，谁会认真听你讲完？"],"tension":"你的优势是愿意把判断和利弊说清。可能的取舍是：判断给得太快，容易盖过对方自己的感受；说话直接的人也会被误解为强势，需要先问一句。如果对方还没准备好听，清楚的答案反而会变成压力。"},"share":"我的意见可以借你参考，决定还是留给你自己。","illustration":"k6_direct","titleBreak":4,"honor":"朋友圈人形参谋","contrast":"你以为自己只是随口提个建议，对方已经把两个方案都发过来，等你选了。","quote":"我的意见可以借你参考，决定还是留给你自己。","discuss":"朋友问你怎么办时，你会先给建议，还是先问他想怎么选？","loopBranch":{"mutual":"从你的答卷看，这段商量多半是双向的：对方听完你的判断，也会说说自己的想法。意见因此是交换，而不是单方面的拍板。","mixed":"从你的答卷看，对方会带着新的想法来听你的意见——他先有了自己的想法，再来和你商量。你可以说出自己的判断，也听听对方准备怎样选择。","oneway":"从你的答卷看，你更容易承担决策责任：对方直接把选项发来，让你替他选。这正是这个循环最值得留意的地方——当你自己也拿不定主意，谁会认真听你讲完？","unknown":"你还没拿准对方问过你之后会怎样。下次认真给完看法，留意他下一次是带着判断来，还是带着选项来——那一刻就是循环的答案。"}}],"states":[{"id":"MIX","title":"两套关系剧本轮着上演","short":"双循环","oneLine":"你的关系循环有两套，换个场合就换一套——具体组合写在称号里。","sections":{"signal":"你的答卷里有两种循环同时在线，强度接近。它们可能在同一段关系里轮流出现，也可能分别落在两种关系里：一种是你先走的那一步，另一种也是。","attract":"对方怎样接两种步法，决定两套剧本各自往哪边转。看看哪一种更容易得到双向的回应，哪一种更容易变成单向承担。","scenes":{"friend":"朋友之间，两种步法常在散场和再约时轮换出现。","work":"同事之间，两种步法常在分工和交接时轮换出现。","partner":"和亲近的人之间，两种步法常在聊天和安排时轮换出现。"},"boundary":"如果两个邀约撞在一起，可以明说自己能答应哪一个，给另一件事一个具体时间：「今晚我想先把这件事做完，周六再一起去逛？」","feedback":["两套剧本里，哪一套让你更累？"],"tension":"同一个人可能在群里让气氛松下来，散场后又愿意多听几句。两种步法给对方不同的靠近机会，精力有限时，先答应自己愿意投入的那一段。"},"share":"我的关系剧本有两套，轮着上演。","illustration":"mix_two","titleBreak":5,"honor":"两套剧本的人","contrast":"在一种关系里是这个样子，换一种关系又像换了个人——两套剧本，都是你。","quote":"我的关系剧本有两套，轮着上演。","discuss":"两套剧本里，哪一套更像你自己？","comboCopy":{"K1+K2":{"honor":"深聊又出发的人","quote":"聊得透，也走得远——我的剧本有两套。","contrast":"安静时爱把话聊透，出门时又总有下一站。","discuss":"你更想跟我深聊，还是去个新地方？"},"K1+K3":{"honor":"听得完也兜得住的人","quote":"心事我愿意听完，事情我也愿意接手。","contrast":"倾诉时找你，收尾时也找你——两种信任都落在你身上。","discuss":"你找我，更多是聊天还是办事？"},"K1+K5":{"honor":"有分寸的倾听者","quote":"我愿意听你说，也懂得留一点空白。","contrast":"深谈有深度，留白有分寸——靠近你不用猜。","discuss":"跟我相处，你更珍惜被听完还是有空间？"},"K1+K6":{"honor":"先听完再给判断的人","quote":"先听你说完，我再说我的判断。","contrast":"倾听和直言在你身上排好了顺序。","discuss":"你找我，是想被听完还是想听判断？"},"K2+K3":{"honor":"发起又收尾的人","quote":"下一站我来找，收尾也常是我。","contrast":"出发时你在前面，落地时你也在——全程都有你。","discuss":"跟我做事，你更依赖我发起还是收尾？"},"K2+K4":{"honor":"热闹出发搭子","quote":"有我在，场子热，下一站也有。","contrast":"气氛你来带，活动你来约——快乐是双份的。","discuss":"跟我出去，哪一次最热闹？"},"K2+K5":{"honor":"自在同行者","quote":"一起去新地方，也各自留一点空白。","contrast":"探索有劲头，相处有分寸。","discuss":"跟我同行，你更享受出发还是留白？"},"K2+K6":{"honor":"边出发边参谋的人","quote":"下一站我来定，理由也给你讲清。","contrast":"行动和判断一起上，跟着你不迷路。","discuss":"跟我出门，你更信我的路线还是判断？"},"K3+K4":{"honor":"认真又热闹的人","quote":"事情交给我，气氛也交给我。","contrast":"收尾靠你，热场也靠你——大家最后都会想到你。","discuss":"你找我，更多是办事还是聊天？"},"K3+K5":{"honor":"有边界的定心丸","quote":"这一块我负责到底，那一块得有人接手。","contrast":"可靠有下文，边界也说得清。","discuss":"你觉得认真接手和有边界，哪个更难得？"},"K3+K6":{"honor":"能拍板能落地的人","quote":"判断我来给，事情我也做完。","contrast":"参谋和收尾是同一个人，难怪总被找上门。","discuss":"你找我，是想听判断还是想托付事情？"},"K4+K5":{"honor":"热闹又有分寸的人","quote":"聊得开，也留得住空白。","contrast":"闲话拉近距离，留白保住舒服。","discuss":"跟我相处，你更喜欢热闹还是安静？"},"K4+K6":{"honor":"接梗又直言的人","quote":"玩笑愿意接，判断也愿意给。","contrast":"轻松时有梗，认真时有话——两种都找你。","discuss":"你找我，是想笑一笑还是想听实话？"},"K5+K6":{"honor":"有分寸的参谋","quote":"意见借你参考，决定留给你自己。","contrast":"判断明确，边界也明确——靠近你不被推着走。","discuss":"你更珍惜我的判断，还是我的分寸？"}}},{"id":"INSUFFICIENT","title":"循环样本还不够","short":"待补样本","oneLine":"有些场景你还拿不准，样本不够，先把空栏留着，遇见了再补。","sections":{"signal":"下面列出了你选「拿不准」的场景。已经答得具体的部分仍然留下了线索：你在一道题里选了怎样开口，在另一道题里选了怎样接过一件事。","attract":"先从清楚的相处细节读起。谁接了一句话，谁真的把约好的时间留下，等有了这些动作，再看循环往哪边转。","scenes":{"friend":"与朋友相处时，留下一条熟悉的小线索就够了。","work":"与同事合作时，想一次做过交接的事就够了。","partner":"与亲近的人相处时，从熟悉的消息往来想起就够了。"},"boundary":"遇到暂时拿不准的邀约，给双方一句可以接着说的话：「我还没想清楚这周能腾出哪天，晚点查过再告诉你。」","feedback":["哪一种相处场景，你到现在还没经历过？"],"tension":"几个空栏有各自的来由。有的场景近来没见过，有的场景见过却没有固定应对。下一次从最熟悉的一栏开始补。"},"share":"空栏先留着，遇见了再补。","illustration":"unformed","honor":"循环样本收集中","contrast":"答得出的部分已经有线索，空着的部分只是还没轮到发生。","quote":"空栏先留着，遇见了再补。","discuss":"哪一种相处场景，你到现在还没经历过？","titleBreak":3}],"resultRules":{"minAnswered":40,"insufficientIfInfoAnswers":3,"primaryPoleMin":58,"matchMin":59,"mixGap":3,"regularMin":52,"weights":{"primary":0.65,"secondary":0.35}}};
 const embeddedArt={"cover":"assets/illustrations/cover.webp","cover-card":"assets/illustrations/cover-card.webp","k1_talk":"assets/illustrations/k1_talk.webp","k1_talk-card":"assets/illustrations/k1_talk-card.webp","k2_explore":"assets/illustrations/k2_explore.webp","k2_explore-card":"assets/illustrations/k2_explore-card.webp","k3_steady":"assets/illustrations/k3_steady.webp","k3_steady-card":"assets/illustrations/k3_steady-card.webp","k4_chat":"assets/illustrations/k4_chat.webp","k4_chat-card":"assets/illustrations/k4_chat-card.webp","k5_measure":"assets/illustrations/k5_measure.webp","k5_measure-card":"assets/illustrations/k5_measure-card.webp","k6_direct":"assets/illustrations/k6_direct.webp","k6_direct-card":"assets/illustrations/k6_direct-card.webp","mix_two":"assets/illustrations/mix_two.webp","mix_two-card":"assets/illustrations/mix_two-card.webp","unformed":"assets/illustrations/unformed.webp","unformed-card":"assets/illustrations/unformed-card.webp"};
 const relationships = { friend: "朋友", work: "同事", partner: "伴侣" };
 
@@ -1178,12 +1146,21 @@ function imageMarkup(illustration, url, priority = false) {
   return `<figure class="print cg-paper">${url ? `<img src="${escapeText(url)}" alt="${artDescriptions[illustration]}" width="860" height="500"${priority ? ' fetchpriority="high"' : ''} decoding="async">` : ""}</figure>`;
 }
 
-function resultCaption(item) {
-  return `· ${item.short}${item.profile ? "类" : ""}`;
-}
-
-function resultTitleLines(item) {
-  return item.titleBreak ? [item.title.slice(0, item.titleBreak), item.title.slice(item.titleBreak)] : [item.title];
+const impressions = {
+  K1: ["先听你说", "聊到深处", "心事中转站", 5],
+  K2: ["嘴上随便", "偷偷查路线", "先约再说", 4],
+  K3: ["按步骤来", "接手到底", "事事有回音", 5],
+  K4: ["闲话开场", "随口接梗", "散场还聊", 4],
+  K5: ["留意细节", "说清边界", "留有余地", 3],
+  K6: ["说话直给", "讲清利弊", "人形参谋", 5],
+  MIX: ["两套剧本", "看场合切换", "两面都是我", 3],
+  INSUFFICIENT: ["已有线索", "空栏留着", "遇见再补", 1]
+};
+const indexName = "同款重逢指数";
+const star = "M10 1 L12.8 6.9 19.4 7.8 14.6 12.5 15.8 19 10 15.8 4.2 19 5.4 12.5 .6 7.8 7.2 6.9 Z";
+function stars(count) {
+  return `<svg viewBox="0 0 108 20" role="img" aria-label="${count} 星">${Array.from({length:5}, (_,i) =>
+    `<path transform="translate(${22*i})" d="${star}" stroke="currentColor" fill="${i<count?'currentColor':'none'}"/>`).join("")}</svg>`;
 }
 
 function sceneName(scene) {
@@ -1203,7 +1180,7 @@ function cardRows(outcome) {
   const asRow = (candidate, label) => ({
     title: candidate ? candidate.result.short + "类" : "线索待补",
     label, code: candidate?.result.code, scene: candidate?.scene,
-    clue: candidate?.evidence[0].option.clue
+    clue: candidate?.evidence[0]?.option.clue
   });
   return [...outcome.leading.slice(0, 2).map(item => asRow(item, mix ? "双循环" : "主循环")),
     ...Array.from({ length: mix ? 1 : 2 }, (_, index) => asRow(outcome.regulars[index], "副循环"))];
@@ -1294,12 +1271,22 @@ function makeScorer(data, rules = data.resultRules) {
 
     const eligible = candidates.filter(({ p, m }) => p >= rules.primaryPoleMin && m >= rules.matchMin);
     const near = eligible.filter(({ m }) => eligible[0].m - m <= rules.mixGap);
+    const insufficient = info.length >= rules.insufficientIfInfoAnswers;
+    if (!insufficient && !near.length) {
+      const strongest = dimensions.filter(({ id }) => axes[id].score !== null)
+        .sort((a, b) => Math.abs(axes[b.id].score - 50) - Math.abs(axes[a.id].score - 50))[0];
+      const dim = strongest.id;
+      const pole = axes[dim].score >= 50 ? "right" : "left";
+      const result = results.find(({ profile }) => [profile.primary, profile.secondary]
+        .some(side => side.dim === dim && side.pole === pole));
+      const evidence = evidenceFor({ dim, pole }).slice(0, 2);
+      near.push({ result, evidence });
+    }
     const leading = near.slice(0, 2);
     const regulars = candidates.filter(({ result, p, m }) =>
       !near.some(item => item.result.id === result.id) && p >= rules.regularMin && m >= rules.regularMin
     ).slice(0, 2);
-    const id = info.length >= rules.insufficientIfInfoAnswers ? "INSUFFICIENT" :
-      leading.length === 0 ? "UNFORMED" : leading.length > 1 ? "MIX" : leading[0].result.id;
+    const id = insufficient ? "INSUFFICIENT" : leading.length > 1 ? "MIX" : leading[0].result.id;
     if (!details) return { id, leading };
     if (id === "INSUFFICIENT") {
       leading.length = 0;
@@ -1386,21 +1373,28 @@ function resultOpening(item, outcome, imageUrl) {
     ${row.code ? `<span class="spine-sign" aria-hidden="true">${txt(row.code)}</span>` : ""}
     <span class="link-rule" aria-hidden="true"></span>${sceneTag(row.scene)}
   </li>`).join("");
+  const marks = impressions[item.id];
   return `<div class="result-open">
-    <article class="checkout cg-paper cg-sheet">
-      <header class="folio-head"><span>关系循环卡</span><span>剧本 · 你</span></header>
-      <h1 tabindex="-1">${resultTitleLines(item).map(line => `<span class="result-line">${txt(line)}</span>`).join(" ")}
-      <span class="type-name">${txt(resultCaption(item))}</span></h1>
-      <p class="intro">${txt(item.oneLine)}</p>
-      <ul class="map" aria-label="关系记录">${rows}</ul>
+    <article class="checkout cg-paper cg-sheet" data-share-zone>
+      <header class="folio-head"><span>关系循环卡</span><span>${txt(item.short)}${item.profile ? "类" : ""}</span></header>
       ${imageMarkup(item.illustration, imageUrl, true)}
-      <div class="stamp-crop top" aria-hidden="true"><span class="cg-seal stamp"><span>已登记</span></span></div>
+      <h1 tabindex="-1" class="${item.title.length > 8 ? "long" : ""}">${txt(item.title)}</h1>
+      <div class="tickets">${marks.slice(0,3).map(label=>`<span>${label}</span>`).join("")}</div>
+      <blockquote>${quoteLines(item.share).map(txt).join("<br>")}</blockquote>
+      <div class="rating"><div><strong>${indexName}${stars(marks[3])}</strong><small>编辑部主观指数</small></div>
+        <span class="signature">别处来信</span></div>
     </article>
-    <div class="pocket-strip cg-paper cg-sheet"><span>循环登记</span>
-      <div class="stamp-crop bottom" aria-hidden="true"><span class="cg-seal stamp"><span>已登记</span></span></div>
-    </div>
-    <blockquote class="result-quote">${txt(item.share)}</blockquote>
-    <a class="read-guide" href="#reading">阅读完整解读 <span aria-hidden="true">↓</span></a>
+      <div class="share-actions">
+        <button class="cg-cta" type="button" data-action="share">保存分享卡</button>
+        <button class="cg-cta cg-cta--line" type="button" data-action="copy">复制短句</button>
+      </div>
+      <p class="share-notice" role="status"></p>
+    <section class="reading cg-paper cg-sheet">
+      <header class="folio-head"><span>关系循环索引</span><span>别处来信</span></header>
+      <h2>${txt(item.honor)}</h2>
+      <p>${txt(item.oneLine)}</p>
+      <ul class="map" aria-label="关系记录">${rows}</ul>
+    </section>
   </div>`;
 }
 
@@ -1415,8 +1409,8 @@ function cited(item, labeled = false, direction = "") {
 
 function candidateEvidence(candidate, dimensions, labeled = false) {
   const { primary, secondary } = candidate.result.profile;
-  return candidate.evidence.map((item, index) => {
-    const { dim, pole } = index === 0 ? primary : secondary;
+  return candidate.evidence.map(item => {
+    const { dim, pole } = item.dim === primary.dim ? primary : secondary;
     const direction = dimensions.find(dimension => dimension.id === dim)[pole].label;
     return cited(item, labeled, direction);
   }).join("");
@@ -1477,9 +1471,8 @@ function makeReport(item, outcome, dimensions) {
   const copy = item.sections;
   const [beforeQuote, boundaryLine] = copy.boundary.split("：「");
   const paperChapter = (title, body) => `<section class="report-chapter"><h3>${title}</h3>${body}</section>`;
-  return `<article class="reading cg-paper cg-sheet" aria-labelledby="reading">
-    <header class="folio-head"><span>关系循环索引</span><span>测个究竟</span></header>
-    <h2 id="reading" tabindex="-1">完整解读</h2>
+  return `<details class="reading cg-paper cg-sheet">
+    <summary>展开完整解读</summary>
     ${paperChapter("为什么是这个循环", registerEvidence(outcome, dimensions))}
     ${paperChapter("你总走的第一步", `<p>${txt(copy.signal)}</p>`)}
     ${paperChapter("对方怎样接，循环才转起来", `<p>${txt(copy.attract)}</p>`)}
@@ -1493,29 +1486,17 @@ function makeReport(item, outcome, dimensions) {
     ${paperChapter("这个循环的好与累", `<p>${txt(copy.tension)}</p>`)}
     ${paperChapter("你身上还有的副循环", regularReadings(outcome, dimensions))}
     <section class="share-section">
-      <h3>称号 · 反差 · 金句</h3><p><strong>炫耀称号：</strong>「${txt(item.honor)}」</p><p><strong>讨论反差：</strong>${txt(item.contrast)}</p><p><strong>转发金句：</strong>「${txt(item.quote)}」</p><p><strong>讨论问题：</strong>${txt(item.discuss)}</p><h3>把这句金句留下</h3><blockquote>「${txt(item.share)}」</blockquote>
-      <div class="share-actions">
-        <button class="cg-cta" type="button" data-action="share">保存分享卡</button>
-        <button class="cg-cta cg-cta--line" type="button" data-action="copy">复制短句</button>
-      </div>
-      <p class="share-notice" role="status"></p>
+      <h3>反差一下</h3><p>${txt(item.contrast)}</p><p>${txt(item.discuss)}</p>
     </section>
-  </article>
-  <footer class="result-foot"><span>测个究竟</span><button class="text-button" type="button" data-action="reset">重新测试</button></footer>`;
+  </details>
+  <footer class="result-foot"><span>别处来信</span><button class="text-button" type="button" data-action="reset">重新测试</button></footer>`;
 }
 
 
-function wrapChinese(ctx, text, width) {
-  const lines = [];
-  let line = "";
-  for (const char of text) {
-    if (line && ctx.measureText(line + char).width > width && !/^[、。，？！：」·]$/.test(char)) {
-      lines.push(line);
-      line = char;
-    } else line += char;
-  }
-  if (line) lines.push(line);
-  return lines;
+function quoteLines(quote) {
+  if (quote.length <= 16) return [quote];
+  const split = quote.includes("——") ? quote.indexOf("——") + 2 : quote.indexOf("，") + 1;
+  return split ? [quote.slice(0, split), quote.slice(split)] : [quote];
 }
 
 function assetImage(src) {
@@ -1528,7 +1509,7 @@ function assetImage(src) {
   });
 }
 
-async function renderShareCard(item, outcome, imageUrl) {
+async function renderShareCard(item, imageUrl) {
   const w = 1080, h = 1440;
   const canvas = document.createElement("canvas");
   canvas.width = w;
@@ -1554,75 +1535,62 @@ async function renderShareCard(item, outcome, imageUrl) {
   ctx.fillStyle = "#eae1d0";
   ctx.fillRect(0, 0, w, h);
   ctx.fillStyle = paper;
-  ctx.fillRect(35, 29, 1010, 1322);
-  ctx.fillStyle = "#c7a677";
-  ctx.fillRect(35, 1330, 1010, 81);
+  ctx.fillRect(35, 29, 1010, 1382);
   kit.paintTooth(ctx, w, h, texture, { strength: .62, scale: 2.56 });
-  kit.drawCorners(ctx, 57, 51, 966, 1252, 23, "#956d45", 2);
-  text("关系循环卡 · 为什么总遇到同一种人", 106, 120, 27, 700);
-  text("测个究竟", 862, 120, 27, 700);
-  rule(106, 145, 868, ink);
-  rule(106, 153, 868, ink);
-
-  ctx.font = '900 62px "Loan Serif", serif';
-  const titleLines = wrapChinese(ctx, item.title, 854);
-  titleLines.forEach((line, i) => text(line, 106, 239 + i * 70, 62, 900, "Loan Serif"));
-  const subY = 239 + (titleLines.length - 1) * 70 + 57;
-  const caption = [item.profile ? `${item.short}类` : item.short, ...(item.keywords ?? [])].filter(Boolean).join(" · ");
-  text(caption, 108, subY, 28, 700, "Loan Serif");
-  text("测的是你常走的第一步，和对方怎样回应", 108, subY + 40, 24, 500, "Loan Sans", brown);
-  const rowsY = Math.max(460, subY + 98);
-  const shift = rowsY - 420;
-
-  cardRows(outcome).forEach((row, i) => {
-    const y = rowsY + i * 58;
-    rule(106, y - 35, 868);
-    text(`${row.label} · ${row.title}`, 108, y, 28, 700);
-    if (row.code) text(row.code, 726, y, 22, 500, "Loan Sans", brown);
-    rule(775, y - 11, 45, ink);
-    ctx.fillStyle = ink;
-    ctx.fillRect(775, y - 13, 4, 6);
-    ctx.fillRect(816, y - 13, 4, 6);
-    ctx.strokeStyle = ink;
-    ctx.lineWidth = 2;
-    ctx.strokeRect(843, y - 29, 127, 41);
-    ctx.textAlign = "center";
-    text(sceneName(row.scene), 906.5, y, 26, 700);
-    ctx.textAlign = "start";
-  });
-  rule(106, 559 + shift, 868);
-  ctx.fillStyle = "#eee5d2";
-  ctx.fillRect(150, 589 + shift, 780, 520 - shift);
+  kit.drawCorners(ctx, 57, 51, 966, 1338, 30, "#956d45", 3);
+  text("为什么总遇到同一种人", 100, 120, 30, 700);
+  ctx.textAlign = "right";
+  text("别处来信", 980, 120, 30, 700);
+  rule(100, 145, 880, ink);
+  rule(100, 153, 880, ink);
   if (image) {
-    ctx.drawImage(image, 150, 589 + shift, 780, 520 - shift);
-  } else {
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(150, 589 + shift, 780, 520 - shift);
-    ctx.clip();
-    kit.paintTooth(ctx, w, h, texture, { strength: .62, scale: 2.56 });
-    ctx.restore();
+    const scale = Math.min(880/image.width, 570/image.height);
+    const iw = image.width*scale, ih = image.height*scale;
+    ctx.drawImage(image, 540-iw/2, 465-ih/2, iw, ih);
   }
-  ctx.strokeStyle = "#927857";
-  ctx.lineWidth = 2;
-  ctx.strokeRect(150, 589 + shift, 780, 520 - shift);
-
-  ctx.font = '900 42px "Loan Serif", serif';
-  wrapChinese(ctx, item.share, 860).forEach((line, i) => text(line, 108, 1185 + i * 55, 42, 900, "Loan Serif"));
-  text("循环登记", 106, 1380, 27, 700, "Loan Sans", "#513b29");
   ctx.textAlign = "center";
-  text("测个究竟 · 为什么总遇到同一种人", 540, 1288, 22, 500, "Loan Sans", "#513b29");
-  ctx.textAlign = "start";
-  rule(35, 1329, 1010, "#96714d");
+  text(item.title, 540, 860, Math.min(90, Math.floor(880/item.title.length)), 900, "Loan Serif");
+  const marks = impressions[item.id];
+  marks.slice(0,3).forEach((label,i)=>{
+    ctx.save();
+    ctx.translate(540+(i-1)*285, 952);
+    if (i===1) ctx.rotate(-.035);
+    ctx.fillStyle="#efe2ca";
+    ctx.fillRect(-125,-38,250,76);
+    ctx.strokeStyle="#a16c49";
+    ctx.lineWidth=2;
+    ctx.setLineDash([8,5]);
+    ctx.strokeRect(-125,-38,250,76);
+    text(label,0,14,39,700,"Loan Serif","#85422e");
+    ctx.restore();
+  });
+  const lines = quoteLines(item.share);
+  lines.forEach((line,i)=>text(line,540,1112+(i-(lines.length-1)/2)*65,46,700,"Loan Serif"));
+  rule(100,1195,880,ink);
+  rule(100,1203,880,ink);
+  ctx.textAlign="left";
+  text(indexName,100,1280,38,700);
+  text("编辑部主观指数",100,1338,28,500,"Loan Sans",brown);
   ctx.save();
-  ctx.translate(813, 1329);
-  ctx.scale(2.8, .84);
-  kit.drawSeal(ctx, { x: 0, y: -36, size: 55, text: "", rotate: 0, color: brown, paper, tooth: texture });
+  ctx.translate(360,1240);
+  ctx.scale(2.2,2.2);
+  ctx.fillStyle=ctx.strokeStyle="#974631";
+  const path = new Path2D(star);
+  for(let i=0;i<5;i++){
+    if(i<marks[3]) ctx.fill(path);
+    ctx.stroke(path);
+    ctx.translate(23,0);
+  }
   ctx.restore();
-  ctx.textAlign = "center";
-  text("已登记", 890, 1323, 24, 700, "Loan Serif", paper);
-  ctx.fillStyle = paper;
-  ctx.fillRect(824, 1332, 132, 1);
+  ctx.translate(864,1295);
+  ctx.rotate(-.06);
+  ctx.strokeStyle="#974631";
+  ctx.lineWidth=4;
+  ctx.strokeRect(-110,-45,220,90);
+  ctx.lineWidth=2;
+  ctx.strokeRect(-102,-37,204,74);
+  ctx.textAlign="center";
+  text("别处来信",0,15,43,900,"Loan Serif","#974631");
   return new Promise((resolve, reject) => {
     canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("图片暂未生成")), "image/png");
   });
@@ -1645,6 +1613,7 @@ function runQuiz(data, illustrations) {
     catch { return Array(questions.length).fill(null); } };
   const saveProgress = () => { try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(answers)); } catch {} };
   let answers = loadProgress();
+  if (answers.every(Boolean)) answers.fill(null);
   let position = 0, editing = false, stage = "cover", outcome, shareAsset;
 
   const fill = (name, html, { focus = true } = {}) => {
@@ -1675,7 +1644,13 @@ function runQuiz(data, illustrations) {
 
   const answeredCount = () => answers.filter(Boolean).length;
   const folio = index => String(index + 1).padStart(2, "0");
-  const ticks = () => answers.map(value => `<i${value ? ' class="marked"' : ""}></i>`).join("");
+  const chapterHooks = {
+    10: "第一段登记好了，你在人群里的第一步已经有了样子。",
+    20: "登记过半，你常遇到的那种人正在浮现。",
+    30: "最后一段，关系循环卡马上揭晓。"
+  };
+  const ticks = () => Array.from({length:4}, (_,i) =>
+    `<span>${answers.slice(i*10,i*10+10).map(value => `<i${value ? ' class="marked"' : ""}></i>`).join("")}</span>`).join("");
 
   function quiz() {
     const question = questions[position];
@@ -1687,10 +1662,13 @@ function runQuiz(data, illustrations) {
     fill("quiz", `<div class="quiz-stack"><article class="quiz-card cg-paper cg-sheet">
       <dl class="loan-fields"><div><dt>熟悉场景</dt><dd>${relationships[question.sceneId]} <span>· ${escapeText(question.scene)}</span></dd></div>
       <div><dt>登记序</dt><dd class="folio" aria-label="第 ${position + 1} 题，共 ${questions.length} 题">${folio(position)} / ${questions.length}</dd></div></dl>
+      <div class="chapter">第 ${Math.floor(position/10)+1} 章 · 共 4 章
+      <div class="cg-ticks" id="quiz-ticks" role="img" aria-label="已答 ${answeredCount()} 题，共 ${questions.length} 题">${ticks()}</div>
+      </div>
+      ${chapterHooks[position] && !editing ? `<p class="chapter-hook">${chapterHooks[position]}</p>` : ""}
       <p class="note question-tip">${escapeText(testMeta.timeFrame)}</p>
       <h1 class="question-stem" id="question-stem" tabindex="-1">${escapeText(question.stem)}</h1>
       <div class="slips" role="radiogroup" aria-labelledby="question-stem">${options}</div>
-      <div class="cg-ticks" id="quiz-ticks" role="img" aria-label="已答 ${answeredCount()} 题，共 ${questions.length} 题">${ticks()}</div>
     </article></div>
     <nav class="quiz-nav" aria-label="题目导航">
       <button class="cg-cta cg-cta--line" type="button" data-action="back">${editing ? "返回核对" : position ? "上一题" : "回封面"}</button>
@@ -1760,7 +1738,7 @@ function runQuiz(data, illustrations) {
     try {
       if (!shareAsset) {
         const item = resolveItem(current);
-        const blob = await renderShareCard(item, current, artUrl(item.illustration, true));
+        const blob = await renderShareCard(item, artUrl(item.illustration, true));
         if (outcome !== current || stage !== "result") return;
         shareAsset = URL.createObjectURL(blob);
       }
@@ -1825,12 +1803,6 @@ function runQuiz(data, illustrations) {
     reset: () => resetDialog.showModal()
   };
   screen.addEventListener("click", event => {
-    const guide = event.target.closest(".read-guide");
-    if (guide) {
-      event.preventDefault();
-      document.getElementById("reading").focus();
-      return;
-    }
     const button = event.target.closest("button[data-action]");
     if (!button || button.disabled) return;
     actions[button.dataset.action](button);
